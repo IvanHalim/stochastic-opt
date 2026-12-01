@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checks": [
+    "static: all four cases, strategy changes, charts, decision logs, download, mobile layout",
+    "live: all four cases, strategy changes, charts, decision logs, download, mobile layout",
+    "live computation and invalid-input recovery",
+    "text-safe source labels"
+  ],
+  "javascript_errors": [],
+  "external_requests": []
+}

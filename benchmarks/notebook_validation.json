@@ -1,0 +1,218 @@
+[
+  {
+    "notebook": "Build_Stochastic_Opt_Step_by_Step.ipynb",
+    "mode": "project",
+    "status": "passed",
+    "code_cells": 34,
+    "svg_outputs": 3,
+    "seconds": 2.04,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "Build_Stochastic_Opt_Step_by_Step.ipynb",
+    "mode": "standalone",
+    "status": "passed",
+    "code_cells": 34,
+    "svg_outputs": 3,
+    "seconds": 2.16,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "01_probability_sampling.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 1,
+    "seconds": 1.15,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "02_brownian_motion.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 1,
+    "seconds": 1.14,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "03_gbm_mean_reversion.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 1,
+    "seconds": 1.16,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "04_stochastic_differential_equations.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 1.05,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "05_monte_carlo.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 1.0,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "06_scenarios_bootstrap.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.79,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "07_risk_measures.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.85,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "08_utility_risk_aversion.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.94,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "09_decision_theory.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.96,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "10_stochastic_programming.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 1.0,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "11_robust_optimization.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 1.04,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "12_chance_constraints.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 1.27,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "13_simulation_optimization.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.89,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "14_walk_forward.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.91,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "15_stress_sensitivity.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.96,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "16_financial_models.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.93,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "17_portfolio_optimization.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.87,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "18_portfolio_backtesting.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 1,
+    "seconds": 1.05,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "19_financial_stress.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.98,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "20_inventory.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.89,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "21_project_scheduling.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.83,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  },
+  {
+    "notebook": "22_server_capacity.ipynb",
+    "mode": "focused",
+    "status": "passed",
+    "code_cells": 3,
+    "svg_outputs": 0,
+    "seconds": 0.83,
+    "execution": "fresh IPython process; Jupyter kernel transport not exercised"
+  }
+]

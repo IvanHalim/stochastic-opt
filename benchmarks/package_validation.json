@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "python": "3.12.14",
+  "platform": "Linux",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "pytest": "9.2.0",
+  "clean_virtual_environment": true,
+  "installed_wheel_import": true,
+  "package_template_present": true,
+  "cli_demo_cases": 4,
+  "tests": 61,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pip_check": "No broken requirements found.",
+  "wheel_sha256": "aef44d315bb4d0c7f4c89730698a46742d994196adb2f6a9555510e305d64a4f",
+  "notes": "Built wheel, installed it and declared dev dependencies into a new venv without system-site-packages. Tests ran from outside the source checkout with importlib mode. Dependencies resolved at installation time; notebook and browser extras were validated separately."
+}
