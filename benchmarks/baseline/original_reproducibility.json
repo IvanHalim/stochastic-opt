@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "finance_cases": 6,
+  "operations_cases": 9,
+  "portfolio_methods": [
+    "equal_weight",
+    "min_variance",
+    "mean_variance",
+    "max_sharpe",
+    "expected_utility",
+    "min_cvar",
+    "mean_cvar",
+    "robust",
+    "chance",
+    "risk_parity"
+  ],
+  "completed_backtests": 60,
+  "infeasible_backtests": 0,
+  "scenario_models": [
+    "bootstrap",
+    "gbm"
+  ],
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "exact_same_environment_reproduction": true,
+  "reproduced_finance_sha256": "9e70731dd78289fc7d8aba2d2900ba30fc1d627b06e8e02cbf6a4ef11ef45960",
+  "caveat": "Synthetic scenarios and a static universe. Cross-version solver equality is not promised; compare within numerical tolerances."
+}

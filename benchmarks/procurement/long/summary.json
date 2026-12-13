@@ -1,0 +1,4310 @@
+{
+  "config": {
+    "seed": 20261205,
+    "replications": 30,
+    "scenario_counts": [
+      32,
+      128,
+      512,
+      1024
+    ],
+    "evaluation_size": 12000,
+    "alpha": 0.95,
+    "risk_aversion": 0.5,
+    "service_epsilon": 0.1
+  },
+  "groups": [
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.43850956754734,
+      "order_interval95": [
+        78.85874530457188,
+        82.0182738305228
+      ],
+      "train_objective": 315.2726287616195,
+      "train_objective_interval95": [
+        306.40983600815923,
+        324.13542151507977
+      ],
+      "test_mean": 315.5810887810885,
+      "test_mean_interval95": [
+        313.5556734641774,
+        317.6065040979996
+      ],
+      "test_cvar": 933.3341933961298,
+      "test_cvar_interval95": [
+        918.2152186682796,
+        948.4531681239799
+      ],
+      "test_objective": 315.5810887810885,
+      "test_objective_interval95": [
+        313.5556734641774,
+        317.6065040979996
+      ],
+      "objective_gap": 0.30846001946894147,
+      "objective_gap_interval95": [
+        -10.180172713243287,
+        10.797092752181172
+      ],
+      "test_service_failure": 0.19346388888888885,
+      "test_service_failure_interval95": [
+        0.1805886837623156,
+        0.2063390940154621
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.45157322633408703,
+      "demand_mean_error_interval95": [
+        -1.1309709245584516,
+        2.0341173772266257
+      ],
+      "demand_quantile_error": 3.40536929336713,
+      "demand_quantile_error_interval95": [
+        -2.0202834964994993,
+        8.831022083233758
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 4.230686396026915,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.43850956754734,
+      "order_interval95": [
+        78.85874530457188,
+        82.0182738305228
+      ],
+      "train_objective": 315.2726287616195,
+      "train_objective_interval95": [
+        306.40983600815923,
+        324.13542151507977
+      ],
+      "test_mean": 356.45438092675886,
+      "test_mean_interval95": [
+        354.54258312263215,
+        358.36617873088557
+      ],
+      "test_cvar": 1280.7099675648567,
+      "test_cvar_interval95": [
+        1265.7619068291535,
+        1295.6580283005599
+      ],
+      "test_objective": 356.45438092675886,
+      "test_objective_interval95": [
+        354.54258312263215,
+        358.36617873088557
+      ],
+      "objective_gap": 41.1817521651393,
+      "objective_gap_interval95": [
+        30.948149259337562,
+        51.41535507094104
+      ],
+      "test_service_failure": 0.20698055555555553,
+      "test_service_failure_interval95": [
+        0.19928834137698118,
+        0.21467276973412988
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.4611656602349953,
+      "demand_mean_error_interval95": [
+        -1.1321955979163096,
+        2.0545269183863
+      ],
+      "demand_quantile_error": -25.29564573309755,
+      "demand_quantile_error_interval95": [
+        -30.670455968769218,
+        -19.920835497425884
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 4.230686396026915,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 91.86193611881033,
+      "order_interval95": [
+        89.65280478604011,
+        94.07106745158056
+      ],
+      "train_objective": 307.7663605787301,
+      "train_objective_interval95": [
+        299.27490657918423,
+        316.25781457827594
+      ],
+      "test_mean": 308.64663811688445,
+      "test_mean_interval95": [
+        307.9381718814926,
+        309.35510435227627
+      ],
+      "test_cvar": 830.523354434763,
+      "test_cvar_interval95": [
+        809.4745766728871,
+        851.5721321966388
+      ],
+      "test_objective": 308.64663811688445,
+      "test_objective_interval95": [
+        307.9381718814926,
+        309.35510435227627
+      ],
+      "objective_gap": 0.8802775381543388,
+      "objective_gap_interval95": [
+        -7.667992631183454,
+        9.42854770749213
+      ],
+      "test_service_failure": 0.11687777777777779,
+      "test_service_failure_interval95": [
+        0.10522317378427964,
+        0.12853238177127593
+      ],
+      "mean_minus_ev": -6.934450664204004,
+      "mean_minus_ev_interval95": [
+        -8.877288188452868,
+        -4.991613139955139
+      ],
+      "demand_mean_error": 0.45157322633408703,
+      "demand_mean_error_interval95": [
+        -1.1309709245584516,
+        2.0341173772266257
+      ],
+      "demand_quantile_error": 3.40536929336713,
+      "demand_quantile_error_interval95": [
+        -2.0202834964994993,
+        8.831022083233758
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 5.91616236398745,
+      "service_target_passes": 7,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 91.86193611881033,
+      "order_interval95": [
+        89.65280478604011,
+        94.07106745158056
+      ],
+      "train_objective": 307.7663605787301,
+      "train_objective_interval95": [
+        299.27490657918423,
+        316.25781457827594
+      ],
+      "test_mean": 349.58541207113706,
+      "test_mean_interval95": [
+        348.5958643175619,
+        350.5749598247122
+      ],
+      "test_cvar": 1177.8991286034898,
+      "test_cvar_interval95": [
+        1158.3433090625301,
+        1197.4549481444494
+      ],
+      "test_objective": 349.58541207113706,
+      "test_objective_interval95": [
+        348.5958643175619,
+        350.5749598247122
+      ],
+      "objective_gap": 41.819051492406906,
+      "objective_gap_interval95": [
+        32.88223653390614,
+        50.755866450907675
+      ],
+      "test_service_failure": 0.16572222222222222,
+      "test_service_failure_interval95": [
+        0.15922830455088968,
+        0.17221613989355475
+      ],
+      "mean_minus_ev": -6.868968855621798,
+      "mean_minus_ev_interval95": [
+        -8.087985338829542,
+        -5.649952372414054
+      ],
+      "demand_mean_error": 0.4611656602349953,
+      "demand_mean_error_interval95": [
+        -1.1321955979163096,
+        2.0545269183863
+      ],
+      "demand_quantile_error": -25.29564573309755,
+      "demand_quantile_error_interval95": [
+        -30.670455968769218,
+        -19.920835497425884
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 5.91616236398745,
+      "service_target_passes": 0,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 129.17262338429936,
+      "order_interval95": [
+        124.74369073290295,
+        133.60155603569578
+      ],
+      "train_objective": 613.4894263159854,
+      "train_objective_interval95": [
+        566.535677329862,
+        660.4431753021088
+      ],
+      "test_mean": 346.5710738812246,
+      "test_mean_interval95": [
+        339.8876880555033,
+        353.2544597069459
+      ],
+      "test_cvar": 556.7638972164615,
+      "test_cvar_interval95": [
+        530.7611843185382,
+        582.7666101143848
+      ],
+      "test_objective": 624.9530224894553,
+      "test_objective_interval95": [
+        618.1090987183379,
+        631.7969462605727
+      ],
+      "objective_gap": 11.463596173469918,
+      "objective_gap_interval95": [
+        -38.92194734934063,
+        61.84913969628046
+      ],
+      "test_service_failure": 0.021502777777777777,
+      "test_service_failure_interval95": [
+        0.015764224568906398,
+        0.027241330986649156
+      ],
+      "mean_minus_ev": 30.98998510013611,
+      "mean_minus_ev_interval95": [
+        23.5358294584368,
+        38.44414074183542
+      ],
+      "demand_mean_error": 0.45157322633408703,
+      "demand_mean_error_interval95": [
+        -1.1309709245584516,
+        2.0341173772266257
+      ],
+      "demand_quantile_error": 3.40536929336713,
+      "demand_quantile_error_interval95": [
+        -2.0202834964994993,
+        8.831022083233758
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 11.86089947489417,
+      "service_target_passes": 30,
+      "max_fit_violation": 3.410605131648481e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 129.17262338429936,
+      "order_interval95": [
+        124.74369073290295,
+        133.60155603569578
+      ],
+      "train_objective": 613.4894263159854,
+      "train_objective_interval95": [
+        566.535677329862,
+        660.4431753021088
+      ],
+      "test_mean": 366.0546844226223,
+      "test_mean_interval95": [
+        362.20731944271927,
+        369.90204940252534
+      ],
+      "test_cvar": 842.4903583352806,
+      "test_cvar_interval95": [
+        803.3878644990933,
+        881.5928521714678
+      ],
+      "test_objective": 787.2998635902627,
+      "test_objective_interval95": [
+        771.4935202389764,
+        803.106206941549
+      ],
+      "objective_gap": 173.8104372742774,
+      "objective_gap_interval95": [
+        115.85653698908057,
+        231.76433755947426
+      ],
+      "test_service_failure": 0.07125555555555556,
+      "test_service_failure_interval95": [
+        0.060000567096494956,
+        0.08251054401461616
+      ],
+      "mean_minus_ev": 9.600303495863574,
+      "mean_minus_ev_interval95": [
+        5.116638243647421,
+        14.083968748079727
+      ],
+      "demand_mean_error": 0.4611656602349953,
+      "demand_mean_error_interval95": [
+        -1.1321955979163096,
+        2.0545269183863
+      ],
+      "demand_quantile_error": -25.29564573309755,
+      "demand_quantile_error_interval95": [
+        -30.670455968769218,
+        -19.920835497425884
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 11.86089947489417,
+      "service_target_passes": 23,
+      "max_fit_violation": 3.410605131648481e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.54529496120891,
+      "order_interval95": [
+        91.6971447474084,
+        97.39344517500942
+      ],
+      "train_objective": 308.41277467190736,
+      "train_objective_interval95": [
+        299.8175202410058,
+        317.0080291028089
+      ],
+      "test_mean": 309.49730823913274,
+      "test_mean_interval95": [
+        308.26078307225094,
+        310.7338334060145
+      ],
+      "test_cvar": 806.468548380916,
+      "test_cvar_interval95": [
+        780.0250449544441,
+        832.9120518073879
+      ],
+      "test_objective": 309.49730823913274,
+      "test_objective_interval95": [
+        308.26078307225094,
+        310.7338334060145
+      ],
+      "objective_gap": 1.0845335672254142,
+      "objective_gap_interval95": [
+        -7.100779756026013,
+        9.26984689047684
+      ],
+      "test_service_failure": 0.10505277777777776,
+      "test_service_failure_interval95": [
+        0.09197298925899898,
+        0.11813256629655654
+      ],
+      "mean_minus_ev": -6.083780541955677,
+      "mean_minus_ev_interval95": [
+        -8.590683171841388,
+        -3.576877912069965
+      ],
+      "demand_mean_error": 0.45157322633408703,
+      "demand_mean_error_interval95": [
+        -1.1309709245584516,
+        2.0341173772266257
+      ],
+      "demand_quantile_error": 3.40536929336713,
+      "demand_quantile_error_interval95": [
+        -2.0202834964994993,
+        8.831022083233758
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 7.627486357155395,
+      "service_target_passes": 11,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.54529496120891,
+      "order_interval95": [
+        91.6971447474084,
+        97.39344517500942
+      ],
+      "train_objective": 308.41277467190736,
+      "train_objective_interval95": [
+        299.8175202410058,
+        317.0080291028089
+      ],
+      "test_mean": 349.48991445280774,
+      "test_mean_interval95": [
+        348.56121473628144,
+        350.41861416933403
+      ],
+      "test_cvar": 1153.7488990219026,
+      "test_cvar_interval95": [
+        1128.4088042315097,
+        1179.0889938122955
+      ],
+      "test_objective": 349.48991445280774,
+      "test_objective_interval95": [
+        348.56121473628144,
+        350.41861416933403
+      ],
+      "objective_gap": 41.07713978090035,
+      "objective_gap_interval95": [
+        32.20624458751506,
+        49.94803497428565
+      ],
+      "test_service_failure": 0.15885277777777776,
+      "test_service_failure_interval95": [
+        0.15104885733356924,
+        0.16665669822198628
+      ],
+      "mean_minus_ev": -6.964466473951097,
+      "mean_minus_ev_interval95": [
+        -8.404514223015074,
+        -5.524418724887121
+      ],
+      "demand_mean_error": 0.4611656602349953,
+      "demand_mean_error_interval95": [
+        -1.1321955979163096,
+        2.0545269183863
+      ],
+      "demand_quantile_error": -25.29564573309755,
+      "demand_quantile_error_interval95": [
+        -30.670455968769218,
+        -19.920835497425884
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 7.627486357155395,
+      "service_target_passes": 0,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.29076106890622,
+      "order_interval95": [
+        79.45757114820611,
+        81.12395098960633
+      ],
+      "train_objective": 315.394971785872,
+      "train_objective_interval95": [
+        310.37630949556416,
+        320.4136340761798
+      ],
+      "test_mean": 315.02088975731596,
+      "test_mean_interval95": [
+        313.726320040992,
+        316.3154594736399
+      ],
+      "test_cvar": 934.6639298838999,
+      "test_cvar_interval95": [
+        926.0807304171486,
+        943.2471293506511
+      ],
+      "test_objective": 315.02088975731596,
+      "test_objective_interval95": [
+        313.726320040992,
+        316.3154594736399
+      ],
+      "objective_gap": -0.37408202855591904,
+      "objective_gap_interval95": [
+        -6.478535223490962,
+        5.730371166379124
+      ],
+      "test_service_failure": 0.19342222222222225,
+      "test_service_failure_interval95": [
+        0.18589008763853307,
+        0.20095435680591142
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.3038247276929629,
+      "demand_mean_error_interval95": [
+        -0.5423233278839092,
+        1.1499727832698352
+      ],
+      "demand_quantile_error": 0.42140379618247675,
+      "demand_quantile_error_interval95": [
+        -2.306575960285089,
+        3.149383552650042
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.2313235875924136,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.29076106890622,
+      "order_interval95": [
+        79.45757114820611,
+        81.12395098960633
+      ],
+      "train_objective": 315.394971785872,
+      "train_objective_interval95": [
+        310.37630949556416,
+        320.4136340761798
+      ],
+      "test_mean": 356.07292373447024,
+      "test_mean_interval95": [
+        354.8195368136839,
+        357.3263106552566
+      ],
+      "test_cvar": 1282.0397040526268,
+      "test_cvar_interval95": [
+        1272.8150543841737,
+        1291.26435372108
+      ],
+      "test_objective": 356.07292373447024,
+      "test_objective_interval95": [
+        354.8195368136839,
+        357.3263106552566
+      ],
+      "objective_gap": 40.6779519485983,
+      "objective_gap_interval95": [
+        34.860308834926286,
+        46.49559506227031
+      ],
+      "test_service_failure": 0.20669166666666666,
+      "test_service_failure_interval95": [
+        0.20253921543246656,
+        0.21084411790086677
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.3134171615938712,
+      "demand_mean_error_interval95": [
+        -0.5145719736305616,
+        1.141406296818304
+      ],
+      "demand_quantile_error": -28.27961123028221,
+      "demand_quantile_error_interval95": [
+        -30.950170869938457,
+        -25.609051590625963
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.2313235875924136,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.55394904676578,
+      "order_interval95": [
+        91.14775981466693,
+        93.96013827886463
+      ],
+      "train_objective": 307.3589644006593,
+      "train_objective_interval95": [
+        302.79280952638703,
+        311.9251192749316
+      ],
+      "test_mean": 307.7761791120087,
+      "test_mean_interval95": [
+        307.26469873998576,
+        308.2876594840317
+      ],
+      "test_cvar": 824.295238083164,
+      "test_cvar_interval95": [
+        811.459506557845,
+        837.130969608483
+      ],
+      "test_objective": 307.7761791120087,
+      "test_objective_interval95": [
+        307.26469873998576,
+        308.2876594840317
+      ],
+      "objective_gap": 0.4172147113495782,
+      "objective_gap_interval95": [
+        -4.399347745201749,
+        5.233777167900905
+      ],
+      "test_service_failure": 0.11103055555555556,
+      "test_service_failure_interval95": [
+        0.10299187698934686,
+        0.11906923412176426
+      ],
+      "mean_minus_ev": -7.244710645307223,
+      "mean_minus_ev_interval95": [
+        -8.246579354096273,
+        -6.2428419365181735
+      ],
+      "demand_mean_error": 0.3038247276929629,
+      "demand_mean_error_interval95": [
+        -0.5423233278839092,
+        1.1499727832698352
+      ],
+      "demand_quantile_error": 0.42140379618247675,
+      "demand_quantile_error_interval95": [
+        -2.306575960285089,
+        3.149383552650042
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 3.7658439261532735,
+      "service_target_passes": 10,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.55394904676578,
+      "order_interval95": [
+        91.14775981466693,
+        93.96013827886463
+      ],
+      "train_objective": 307.3589644006593,
+      "train_objective_interval95": [
+        302.79280952638703,
+        311.9251192749316
+      ],
+      "test_mean": 348.8595510876697,
+      "test_mean_interval95": [
+        347.9909969944666,
+        349.7281051808727
+      ],
+      "test_cvar": 1171.6710122518905,
+      "test_cvar_interval95": [
+        1157.8550700914907,
+        1185.4869544122903
+      ],
+      "test_objective": 348.8595510876697,
+      "test_objective_interval95": [
+        347.9909969944666,
+        349.7281051808727
+      ],
+      "objective_gap": 41.500586687010575,
+      "objective_gap_interval95": [
+        36.57161844770078,
+        46.42955492632037
+      ],
+      "test_service_failure": 0.16293055555555552,
+      "test_service_failure_interval95": [
+        0.15866328597411294,
+        0.1671978251369981
+      ],
+      "mean_minus_ev": -7.213372646800451,
+      "mean_minus_ev_interval95": [
+        -7.842000870838519,
+        -6.584744422762383
+      ],
+      "demand_mean_error": 0.3134171615938712,
+      "demand_mean_error_interval95": [
+        -0.5145719736305616,
+        1.141406296818304
+      ],
+      "demand_quantile_error": -28.27961123028221,
+      "demand_quantile_error_interval95": [
+        -30.950170869938457,
+        -25.609051590625963
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 3.7658439261532735,
+      "service_target_passes": 0,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 133.30447552987562,
+      "order_interval95": [
+        130.98030509535226,
+        135.62864596439897
+      ],
+      "train_objective": 606.657229228531,
+      "train_objective_interval95": [
+        589.2268163834788,
+        624.0876420735833
+      ],
+      "test_mean": 352.3533762841158,
+      "test_mean_interval95": [
+        348.4650909009416,
+        356.24166166729003
+      ],
+      "test_cvar": 529.2287895003171,
+      "test_cvar_interval95": [
+        518.6005711584392,
+        539.8570078421951
+      ],
+      "test_objective": 616.9677710342744,
+      "test_objective_interval95": [
+        614.8443302599496,
+        619.0912118085992
+      ],
+      "objective_gap": 10.310541805743318,
+      "objective_gap_interval95": [
+        -8.04384473333973,
+        28.664928344826365
+      ],
+      "test_service_failure": 0.015075000000000002,
+      "test_service_failure_interval95": [
+        0.013095805256365079,
+        0.017054194743634923
+      ],
+      "mean_minus_ev": 37.332486526799826,
+      "mean_minus_ev_interval95": [
+        32.704246905788885,
+        41.96072614781077
+      ],
+      "demand_mean_error": 0.3038247276929629,
+      "demand_mean_error_interval95": [
+        -0.5423233278839092,
+        1.1499727832698352
+      ],
+      "demand_quantile_error": 0.42140379618247675,
+      "demand_quantile_error_interval95": [
+        -2.306575960285089,
+        3.149383552650042
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 6.224242736613096,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 133.30447552987562,
+      "order_interval95": [
+        130.98030509535226,
+        135.62864596439897
+      ],
+      "train_objective": 606.657229228531,
+      "train_objective_interval95": [
+        589.2268163834788,
+        624.0876420735833
+      ],
+      "test_mean": 368.89176863910274,
+      "test_mean_interval95": [
+        366.3621707261937,
+        371.42136655201176
+      ],
+      "test_cvar": 805.170945589121,
+      "test_cvar_interval95": [
+        784.0124848247294,
+        826.3294063535125
+      ],
+      "test_objective": 771.4772414336633,
+      "test_objective_interval95": [
+        763.2559392920185,
+        779.698543575308
+      ],
+      "objective_gap": 164.82001220513203,
+      "objective_gap_interval95": [
+        140.90277293175413,
+        188.73725147850993
+      ],
+      "test_service_failure": 0.059975,
+      "test_service_failure_interval95": [
+        0.0545170143616436,
+        0.0654329856383564
+      ],
+      "mean_minus_ev": 12.818844904632506,
+      "mean_minus_ev_interval95": [
+        9.85843796524474,
+        15.779251844020273
+      ],
+      "demand_mean_error": 0.3134171615938712,
+      "demand_mean_error_interval95": [
+        -0.5145719736305616,
+        1.141406296818304
+      ],
+      "demand_quantile_error": -28.27961123028221,
+      "demand_quantile_error_interval95": [
+        -30.950170869938457,
+        -25.609051590625963
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 6.224242736613096,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 95.70383014090002,
+      "order_interval95": [
+        93.6678819377129,
+        97.73977834408714
+      ],
+      "train_objective": 308.1081724323936,
+      "train_objective_interval95": [
+        303.3751946647525,
+        312.8411502000347
+      ],
+      "test_mean": 308.75360846080645,
+      "test_mean_interval95": [
+        308.0857091291141,
+        309.4215077924988
+      ],
+      "test_cvar": 795.9463082359556,
+      "test_cvar_interval95": [
+        777.1086378295538,
+        814.7839786423574
+      ],
+      "test_objective": 308.75360846080645,
+      "test_objective_interval95": [
+        308.0857091291141,
+        309.4215077924988
+      ],
+      "objective_gap": 0.6454360284129544,
+      "objective_gap_interval95": [
+        -3.9053698764865277,
+        5.196241933312437
+      ],
+      "test_service_failure": 0.09724166666666667,
+      "test_service_failure_interval95": [
+        0.08716614984966345,
+        0.10731718348366989
+      ],
+      "mean_minus_ev": -6.267281296509549,
+      "mean_minus_ev_interval95": [
+        -7.686880328838182,
+        -4.847682264180916
+      ],
+      "demand_mean_error": 0.3038247276929629,
+      "demand_mean_error_interval95": [
+        -0.5423233278839092,
+        1.1499727832698352
+      ],
+      "demand_quantile_error": 0.42140379618247675,
+      "demand_quantile_error_interval95": [
+        -2.306575960285089,
+        3.149383552650042
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 5.452369425053241,
+      "service_target_passes": 20,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 95.70383014090002,
+      "order_interval95": [
+        93.6678819377129,
+        97.73977834408714
+      ],
+      "train_objective": 308.1081724323936,
+      "train_objective_interval95": [
+        303.3751946647525,
+        312.8411502000347
+      ],
+      "test_mean": 348.65936947553644,
+      "test_mean_interval95": [
+        347.8992810689284,
+        349.41945788214446
+      ],
+      "test_cvar": 1143.3220824046825,
+      "test_cvar_interval95": [
+        1124.5895468102603,
+        1162.0546179991047
+      ],
+      "test_objective": 348.65936947553644,
+      "test_objective_interval95": [
+        347.8992810689284,
+        349.41945788214446
+      ],
+      "objective_gap": 40.5511970431429,
+      "objective_gap_interval95": [
+        35.58569900780528,
+        45.51669507848052
+      ],
+      "test_service_failure": 0.15536944444444442,
+      "test_service_failure_interval95": [
+        0.1501183092005446,
+        0.16062057968834426
+      ],
+      "mean_minus_ev": -7.41355425893384,
+      "mean_minus_ev_interval95": [
+        -8.183858971349938,
+        -6.643249546517742
+      ],
+      "demand_mean_error": 0.3134171615938712,
+      "demand_mean_error_interval95": [
+        -0.5145719736305616,
+        1.141406296818304
+      ],
+      "demand_quantile_error": -28.27961123028221,
+      "demand_quantile_error_interval95": [
+        -30.950170869938457,
+        -25.609051590625963
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 5.452369425053241,
+      "service_target_passes": 0,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 79.86615161639456,
+      "order_interval95": [
+        79.39217736843632,
+        80.3401258643528
+      ],
+      "train_objective": 315.2271582669847,
+      "train_objective_interval95": [
+        312.321268014081,
+        318.1330485198884
+      ],
+      "test_mean": 315.3638265634237,
+      "test_mean_interval95": [
+        314.55908782502,
+        316.16856530182736
+      ],
+      "test_cvar": 938.4854149565048,
+      "test_cvar_interval95": [
+        932.0048533834799,
+        944.9659765295296
+      ],
+      "test_objective": 315.3638265634237,
+      "test_objective_interval95": [
+        314.55908782502,
+        316.16856530182736
+      ],
+      "objective_gap": 0.13666829643911646,
+      "objective_gap_interval95": [
+        -3.322296954365131,
+        3.5956335472433643
+      ],
+      "test_service_failure": 0.1963444444444445,
+      "test_service_failure_interval95": [
+        0.19228885985145883,
+        0.20040002903743015
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": -0.12078472481867143,
+      "demand_mean_error_interval95": [
+        -0.6017362068412767,
+        0.3601667572039339
+      ],
+      "demand_quantile_error": 0.815718550857639,
+      "demand_quantile_error_interval95": [
+        -0.5676999007741912,
+        2.1991370024894694
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 1.269326348177529,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 79.86615161639456,
+      "order_interval95": [
+        79.39217736843632,
+        80.3401258643528
+      ],
+      "train_objective": 315.2271582669847,
+      "train_objective_interval95": [
+        312.321268014081,
+        318.1330485198884
+      ],
+      "test_mean": 356.39140410493144,
+      "test_mean_interval95": [
+        355.25338625599454,
+        357.52942195386834
+      ],
+      "test_cvar": 1285.861189125231,
+      "test_cvar_interval95": [
+        1278.9714174436747,
+        1292.7509608067874
+      ],
+      "test_objective": 356.39140410493144,
+      "test_objective_interval95": [
+        355.25338625599454,
+        357.52942195386834
+      ],
+      "objective_gap": 41.16424583794683,
+      "objective_gap_interval95": [
+        37.45435656423559,
+        44.87413511165807
+      ],
+      "test_service_failure": 0.20839444444444447,
+      "test_service_failure_interval95": [
+        0.2055978721554938,
+        0.21119101673339513
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": -0.11119229091776314,
+      "demand_mean_error_interval95": [
+        -0.6232331638048626,
+        0.40084858196933626
+      ],
+      "demand_quantile_error": -27.88529647560704,
+      "demand_quantile_error_interval95": [
+        -29.3772793495416,
+        -26.393313601672478
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 1.269326348177529,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.26753157473381,
+      "order_interval95": [
+        91.51368590410422,
+        93.0213772453634
+      ],
+      "train_objective": 307.37797604109306,
+      "train_objective_interval95": [
+        304.6459104385052,
+        310.1100416436809
+      ],
+      "test_mean": 307.33177007315504,
+      "test_mean_interval95": [
+        306.9879099780371,
+        307.67563016827296
+      ],
+      "test_cvar": 826.8729953314516,
+      "test_cvar_interval95": [
+        818.9599174947489,
+        834.7860731681544
+      ],
+      "test_objective": 307.33177007315504,
+      "test_objective_interval95": [
+        306.9879099780371,
+        307.67563016827296
+      ],
+      "objective_gap": -0.04620596793804642,
+      "objective_gap_interval95": [
+        -2.812177922330026,
+        2.7197659864539334
+      ],
+      "test_service_failure": 0.11138055555555557,
+      "test_service_failure_interval95": [
+        0.10735238880376029,
+        0.11540872230735084
+      ],
+      "mean_minus_ev": -8.032056490268747,
+      "mean_minus_ev_interval95": [
+        -8.657218480232673,
+        -7.406894500304821
+      ],
+      "demand_mean_error": -0.12078472481867143,
+      "demand_mean_error_interval95": [
+        -0.6017362068412767,
+        0.3601667572039339
+      ],
+      "demand_quantile_error": 0.815718550857639,
+      "demand_quantile_error_interval95": [
+        -0.5676999007741912,
+        2.1991370024894694
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.018835783403177,
+      "service_target_passes": 3,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.26753157473381,
+      "order_interval95": [
+        91.51368590410422,
+        93.0213772453634
+      ],
+      "train_objective": 307.37797604109306,
+      "train_objective_interval95": [
+        304.6459104385052,
+        310.1100416436809
+      ],
+      "test_mean": 348.6915969156076,
+      "test_mean_interval95": [
+        347.90342968956384,
+        349.47976414165134
+      ],
+      "test_cvar": 1174.2487695001785,
+      "test_cvar_interval95": [
+        1165.2492544048152,
+        1183.2482845955417
+      ],
+      "test_objective": 348.6915969156076,
+      "test_objective_interval95": [
+        347.90342968956384,
+        349.47976414165134
+      ],
+      "objective_gap": 41.31362087451453,
+      "objective_gap_interval95": [
+        38.133739709341235,
+        44.49350203968782
+      ],
+      "test_service_failure": 0.1630777777777777,
+      "test_service_failure_interval95": [
+        0.16037097263873015,
+        0.16578458291682527
+      ],
+      "mean_minus_ev": -7.699807189323892,
+      "mean_minus_ev_interval95": [
+        -8.152509822538134,
+        -7.247104556109651
+      ],
+      "demand_mean_error": -0.11119229091776314,
+      "demand_mean_error_interval95": [
+        -0.6232331638048626,
+        0.40084858196933626
+      ],
+      "demand_quantile_error": -27.88529647560704,
+      "demand_quantile_error_interval95": [
+        -29.3772793495416,
+        -26.393313601672478
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.018835783403177,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 134.54769965534803,
+      "order_interval95": [
+        132.95499096593903,
+        136.14040834475702
+      ],
+      "train_objective": 615.2431259847688,
+      "train_objective_interval95": [
+        605.933048078374,
+        624.5532038911635
+      ],
+      "test_mean": 354.3223649806843,
+      "test_mean_interval95": [
+        351.6016284176763,
+        357.04310154369233
+      ],
+      "test_cvar": 521.925793514893,
+      "test_cvar_interval95": [
+        515.0999527695484,
+        528.7516342602377
+      ],
+      "test_objective": 615.2852617381309,
+      "test_objective_interval95": [
+        613.6450407143794,
+        616.9254827618823
+      ],
+      "objective_gap": 0.04213575336205319,
+      "objective_gap_interval95": [
+        -9.610172987176515,
+        9.694444493900622
+      ],
+      "test_service_failure": 0.013677777777777777,
+      "test_service_failure_interval95": [
+        0.012417105364615467,
+        0.014938450190940086
+      ],
+      "mean_minus_ev": 38.95853841726052,
+      "mean_minus_ev_interval95": [
+        35.754735221189385,
+        42.162341613331655
+      ],
+      "demand_mean_error": -0.12078472481867143,
+      "demand_mean_error_interval95": [
+        -0.6017362068412767,
+        0.3601667572039339
+      ],
+      "demand_quantile_error": 0.815718550857639,
+      "demand_quantile_error_interval95": [
+        -0.5676999007741912,
+        2.1991370024894694
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 4.265352206679978,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 134.54769965534803,
+      "order_interval95": [
+        132.95499096593903,
+        136.14040834475702
+      ],
+      "train_objective": 615.2431259847688,
+      "train_objective_interval95": [
+        605.933048078374,
+        624.5532038911635
+      ],
+      "test_mean": 370.01219766224546,
+      "test_mean_interval95": [
+        368.26107632536116,
+        371.76331899912975
+      ],
+      "test_cvar": 793.9018818898918,
+      "test_cvar_interval95": [
+        778.9377467939626,
+        808.866016985821
+      ],
+      "test_objective": 766.9631386071912,
+      "test_objective_interval95": [
+        761.0124322116777,
+        772.9138450027048
+      ],
+      "objective_gap": 151.72001262242247,
+      "objective_gap_interval95": [
+        137.27592480110658,
+        166.16410044373836
+      ],
+      "test_service_failure": 0.05667500000000001,
+      "test_service_failure_interval95": [
+        0.05285921722439489,
+        0.06049078277560513
+      ],
+      "mean_minus_ev": 13.620793557313883,
+      "mean_minus_ev_interval95": [
+        11.33664040185837,
+        15.904946712769396
+      ],
+      "demand_mean_error": -0.11119229091776314,
+      "demand_mean_error_interval95": [
+        -0.6232331638048626,
+        0.40084858196933626
+      ],
+      "demand_quantile_error": -27.88529647560704,
+      "demand_quantile_error_interval95": [
+        -29.3772793495416,
+        -26.393313601672478
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 4.265352206679978,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.4940595615014,
+      "order_interval95": [
+        93.29521911919484,
+        95.69290000380796
+      ],
+      "train_objective": 307.66438400620433,
+      "train_objective_interval95": [
+        304.8668035038246,
+        310.46196450858406
+      ],
+      "test_mean": 307.70681670413603,
+      "test_mean_interval95": [
+        307.2632497145118,
+        308.15038369376026
+      ],
+      "test_cvar": 806.8342434505431,
+      "test_cvar_interval95": [
+        795.4181456953708,
+        818.2503412057155
+      ],
+      "test_objective": 307.70681670413603,
+      "test_objective_interval95": [
+        307.2632497145118,
+        308.15038369376026
+      ],
+      "objective_gap": 0.04243269793177547,
+      "objective_gap_interval95": [
+        -2.644714430198262,
+        2.7295798260618125
+      ],
+      "test_service_failure": 0.10047222222222221,
+      "test_service_failure_interval95": [
+        0.09479231600185355,
+        0.10615212844259088
+      ],
+      "mean_minus_ev": -7.657009859287685,
+      "mean_minus_ev_interval95": [
+        -8.406593135920232,
+        -6.907426582655138
+      ],
+      "demand_mean_error": -0.12078472481867143,
+      "demand_mean_error_interval95": [
+        -0.6017362068412767,
+        0.3601667572039339
+      ],
+      "demand_quantile_error": 0.815718550857639,
+      "demand_quantile_error_interval95": [
+        -0.5676999007741912,
+        2.1991370024894694
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 3.2105536687609217,
+      "service_target_passes": 15,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.4940595615014,
+      "order_interval95": [
+        93.29521911919484,
+        95.69290000380796
+      ],
+      "train_objective": 307.66438400620433,
+      "train_objective_interval95": [
+        304.8668035038246,
+        310.46196450858406
+      ],
+      "test_mean": 348.41483232796446,
+      "test_mean_interval95": [
+        347.66871827917583,
+        349.1609463767531
+      ],
+      "test_cvar": 1154.21001761927,
+      "test_cvar_interval95": [
+        1142.0184278389377,
+        1166.4016073996024
+      ],
+      "test_objective": 348.41483232796446,
+      "test_objective_interval95": [
+        347.66871827917583,
+        349.1609463767531
+      ],
+      "objective_gap": 40.75044832176021,
+      "objective_gap_interval95": [
+        37.52406392264925,
+        43.97683272087117
+      ],
+      "test_service_failure": 0.1575027777777777,
+      "test_service_failure_interval95": [
+        0.15398731554278916,
+        0.16101824001276627
+      ],
+      "mean_minus_ev": -7.976571776966974,
+      "mean_minus_ev_interval95": [
+        -8.469888013392358,
+        -7.48325554054159
+      ],
+      "demand_mean_error": -0.11119229091776314,
+      "demand_mean_error_interval95": [
+        -0.6232331638048626,
+        0.40084858196933626
+      ],
+      "demand_quantile_error": -27.88529647560704,
+      "demand_quantile_error_interval95": [
+        -29.3772793495416,
+        -26.393313601672478
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 3.2105536687609217,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 79.94736399193421,
+      "order_interval95": [
+        79.59100745573156,
+        80.30372052813686
+      ],
+      "train_objective": 315.43125713513666,
+      "train_objective_interval95": [
+        313.56099608933357,
+        317.30151818093975
+      ],
+      "test_mean": 315.21552872110254,
+      "test_mean_interval95": [
+        314.54592942908823,
+        315.88512801311686
+      ],
+      "test_cvar": 937.7545035766482,
+      "test_cvar_interval95": [
+        932.5213008072787,
+        942.9877063460176
+      ],
+      "test_objective": 315.21552872110254,
+      "test_objective_interval95": [
+        314.54592942908823,
+        315.88512801311686
+      ],
+      "objective_gap": -0.21572841403401335,
+      "objective_gap_interval95": [
+        -2.5009251023189423,
+        2.069468274250916
+      ],
+      "test_service_failure": 0.19574166666666665,
+      "test_service_failure_interval95": [
+        0.1925975161970954,
+        0.1988858171362379
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": -0.03957234927904475,
+      "demand_mean_error_interval95": [
+        -0.40639850978980724,
+        0.32725381123171776
+      ],
+      "demand_quantile_error": 0.06356207183085398,
+      "demand_quantile_error_interval95": [
+        -0.8869347748343577,
+        1.0140589184960656
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 0.9543403311379002,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 79.94736399193421,
+      "order_interval95": [
+        79.59100745573156,
+        80.30372052813686
+      ],
+      "train_objective": 315.43125713513666,
+      "train_objective_interval95": [
+        313.56099608933357,
+        317.30151818093975
+      ],
+      "test_mean": 356.27112618167524,
+      "test_mean_interval95": [
+        355.2566122262384,
+        357.28564013711207
+      ],
+      "test_cvar": 1285.1302777453748,
+      "test_cvar_interval95": [
+        1279.1383917284816,
+        1291.122163762268
+      ],
+      "test_objective": 356.27112618167524,
+      "test_objective_interval95": [
+        355.2566122262384,
+        357.28564013711207
+      ],
+      "objective_gap": 40.83986904653863,
+      "objective_gap_interval95": [
+        38.26428954252843,
+        43.41544855054883
+      ],
+      "test_service_failure": 0.20796944444444448,
+      "test_service_failure_interval95": [
+        0.2057691810471098,
+        0.21016970784177916
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": -0.02997991537813647,
+      "demand_mean_error_interval95": [
+        -0.42227790315024794,
+        0.36231807239397495
+      ],
+      "demand_quantile_error": -28.637452954633822,
+      "demand_quantile_error_interval95": [
+        -29.73016535900593,
+        -27.544740550261714
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 0.9543403311379002,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.38977682977583,
+      "order_interval95": [
+        91.84943993866962,
+        92.93011372088203
+      ],
+      "train_objective": 307.45261704520453,
+      "train_objective_interval95": [
+        305.6812298542531,
+        309.22400423615596
+      ],
+      "test_mean": 307.25167511037176,
+      "test_mean_interval95": [
+        306.89655803126976,
+        307.60679218947377
+      ],
+      "test_cvar": 825.7727880360736,
+      "test_cvar_interval95": [
+        819.7021422910408,
+        831.8434337811065
+      ],
+      "test_objective": 307.25167511037176,
+      "test_objective_interval95": [
+        306.89655803126976,
+        307.60679218947377
+      ],
+      "objective_gap": -0.20094193483273556,
+      "objective_gap_interval95": [
+        -1.9636172833163203,
+        1.5617334136508494
+      ],
+      "test_service_failure": 0.11029166666666669,
+      "test_service_failure_interval95": [
+        0.10732662246837858,
+        0.1132567108649548
+      ],
+      "mean_minus_ev": -7.963853610730837,
+      "mean_minus_ev_interval95": [
+        -8.459801334416252,
+        -7.467905887045422
+      ],
+      "demand_mean_error": -0.03957234927904475,
+      "demand_mean_error_interval95": [
+        -0.40639850978980724,
+        0.32725381123171776
+      ],
+      "demand_quantile_error": 0.06356207183085398,
+      "demand_quantile_error_interval95": [
+        -0.8869347748343577,
+        1.0140589184960656
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 1.4470487705354742,
+      "service_target_passes": 4,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 92.38977682977583,
+      "order_interval95": [
+        91.84943993866962,
+        92.93011372088203
+      ],
+      "train_objective": 307.45261704520453,
+      "train_objective_interval95": [
+        305.6812298542531,
+        309.22400423615596
+      ],
+      "test_mean": 348.60615737458835,
+      "test_mean_interval95": [
+        347.8487991907529,
+        349.3635155584238
+      ],
+      "test_cvar": 1173.1485622048,
+      "test_cvar_interval95": [
+        1165.8821585983756,
+        1180.4149658112246
+      ],
+      "test_objective": 348.60615737458835,
+      "test_objective_interval95": [
+        347.8487991907529,
+        349.3635155584238
+      ],
+      "objective_gap": 41.15354032938381,
+      "objective_gap_interval95": [
+        38.953255800771515,
+        43.3538248579961
+      ],
+      "test_service_failure": 0.16270833333333337,
+      "test_service_failure_interval95": [
+        0.16056621060379436,
+        0.16485045606287238
+      ],
+      "mean_minus_ev": -7.664968807086942,
+      "mean_minus_ev_interval95": [
+        -8.018090952137673,
+        -7.311846662036212
+      ],
+      "demand_mean_error": -0.02997991537813647,
+      "demand_mean_error_interval95": [
+        -0.42227790315024794,
+        0.36231807239397495
+      ],
+      "demand_quantile_error": -28.637452954633822,
+      "demand_quantile_error_interval95": [
+        -29.73016535900593,
+        -27.544740550261714
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 1.4470487705354742,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 134.61731543966258,
+      "order_interval95": [
+        133.48571030956788,
+        135.74892056975727
+      ],
+      "train_objective": 615.6503079681789,
+      "train_objective_interval95": [
+        609.7411442386623,
+        621.5594716976956
+      ],
+      "test_mean": 354.3845554771691,
+      "test_mean_interval95": [
+        352.42040314334383,
+        356.34870781099437
+      ],
+      "test_cvar": 520.6011276372789,
+      "test_cvar_interval95": [
+        515.6166399591498,
+        525.585615315408
+      ],
+      "test_objective": 614.6851192958086,
+      "test_objective_interval95": [
+        613.1106306121387,
+        616.2596079794785
+      ],
+      "objective_gap": -0.9651886723703796,
+      "objective_gap_interval95": [
+        -7.149506856930866,
+        5.219129512190108
+      ],
+      "test_service_failure": 0.01335,
+      "test_service_failure_interval95": [
+        0.012448975589680474,
+        0.014251024410319528
+      ],
+      "mean_minus_ev": 39.169026756066586,
+      "mean_minus_ev_interval95": [
+        36.938195911214265,
+        41.39985760091891
+      ],
+      "demand_mean_error": -0.03957234927904475,
+      "demand_mean_error_interval95": [
+        -0.40639850978980724,
+        0.32725381123171776
+      ],
+      "demand_quantile_error": 0.06356207183085398,
+      "demand_quantile_error_interval95": [
+        -0.8869347748343577,
+        1.0140589184960656
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 3.0304941957281866,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 134.61731543966258,
+      "order_interval95": [
+        133.48571030956788,
+        135.74892056975727
+      ],
+      "train_objective": 615.6503079681789,
+      "train_objective_interval95": [
+        609.7411442386623,
+        621.5594716976956
+      ],
+      "test_mean": 369.9790803633308,
+      "test_mean_interval95": [
+        368.6957045189381,
+        371.2624562077235
+      ],
+      "test_cvar": 793.2307013133772,
+      "test_cvar_interval95": [
+        782.1986215290829,
+        804.2627810976714
+      ],
+      "test_objective": 766.5944310200192,
+      "test_objective_interval95": [
+        762.0826528741752,
+        771.1062091658632
+      ],
+      "objective_gap": 150.94412305184022,
+      "objective_gap_interval95": [
+        141.2142061273222,
+        160.67403997635824
+      ],
+      "test_service_failure": 0.05644722222222222,
+      "test_service_failure_interval95": [
+        0.05356552283708592,
+        0.05932892160735852
+      ],
+      "mean_minus_ev": 13.707954181655461,
+      "mean_minus_ev_interval95": [
+        12.030655393701872,
+        15.38525296960905
+      ],
+      "demand_mean_error": -0.02997991537813647,
+      "demand_mean_error_interval95": [
+        -0.42227790315024794,
+        0.36231807239397495
+      ],
+      "demand_quantile_error": -28.637452954633822,
+      "demand_quantile_error_interval95": [
+        -29.73016535900593,
+        -27.544740550261714
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 3.0304941957281866,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.53662397950643,
+      "order_interval95": [
+        93.65676430075291,
+        95.41648365825995
+      ],
+      "train_objective": 307.7026000853733,
+      "train_objective_interval95": [
+        305.8732209375448,
+        309.53197923320187
+      ],
+      "test_mean": 307.5420619239751,
+      "test_mean_interval95": [
+        307.1453558458855,
+        307.9387680020647
+      ],
+      "test_cvar": 806.451163688498,
+      "test_cvar_interval95": [
+        797.7456445881472,
+        815.1566827888488
+      ],
+      "test_objective": 307.5420619239751,
+      "test_objective_interval95": [
+        307.1453558458855,
+        307.9387680020647
+      ],
+      "objective_gap": -0.16053816139822555,
+      "objective_gap_interval95": [
+        -1.8242892829292376,
+        1.5032129601327866
+      ],
+      "test_service_failure": 0.10003888888888889,
+      "test_service_failure_interval95": [
+        0.09586677959867794,
+        0.10421099817909983
+      ],
+      "mean_minus_ev": -7.673466797127495,
+      "mean_minus_ev_interval95": [
+        -8.322579860413464,
+        -7.024353733841526
+      ],
+      "demand_mean_error": -0.03957234927904475,
+      "demand_mean_error_interval95": [
+        -0.40639850978980724,
+        0.32725381123171776
+      ],
+      "demand_quantile_error": 0.06356207183085398,
+      "demand_quantile_error_interval95": [
+        -0.8869347748343577,
+        1.0140589184960656
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.35630749508412,
+      "service_target_passes": 16,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "smooth",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 94.53662397950643,
+      "order_interval95": [
+        93.65676430075291,
+        95.41648365825995
+      ],
+      "train_objective": 307.7026000853733,
+      "train_objective_interval95": [
+        305.8732209375448,
+        309.53197923320187
+      ],
+      "test_mean": 348.2876027529607,
+      "test_mean_interval95": [
+        347.5602646789947,
+        349.0149408269267
+      ],
+      "test_cvar": 1153.826937857225,
+      "test_cvar_interval95": [
+        1143.8202588160939,
+        1163.833616898356
+      ],
+      "test_objective": 348.2876027529607,
+      "test_objective_interval95": [
+        347.5602646789947,
+        349.0149408269267
+      ],
+      "objective_gap": 40.58500266758727,
+      "objective_gap_interval95": [
+        38.361548174417365,
+        42.80845716075717
+      ],
+      "test_service_failure": 0.15731944444444443,
+      "test_service_failure_interval95": [
+        0.15466213464677991,
+        0.15997675424210894
+      ],
+      "mean_minus_ev": -7.983523428714653,
+      "mean_minus_ev_interval95": [
+        -8.395273264600897,
+        -7.571773592828409
+      ],
+      "demand_mean_error": -0.02997991537813647,
+      "demand_mean_error_interval95": [
+        -0.42227790315024794,
+        0.36231807239397495
+      ],
+      "demand_quantile_error": -28.637452954633822,
+      "demand_quantile_error_interval95": [
+        -29.73016535900593,
+        -27.544740550261714
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.35630749508412,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.89531570207265,
+      "order_interval95": [
+        78.4882140030528,
+        83.3024174010925
+      ],
+      "train_objective": 362.36486828471703,
+      "train_objective_interval95": [
+        345.11220965121265,
+        379.6175269182214
+      ],
+      "test_mean": 316.44086300794726,
+      "test_mean_interval95": [
+        313.1636302225701,
+        319.71809579332444
+      ],
+      "test_cvar": 929.2229381854023,
+      "test_cvar_interval95": [
+        907.737460998984,
+        950.7084153718206
+      ],
+      "test_objective": 316.44086300794726,
+      "test_objective_interval95": [
+        313.1636302225701,
+        319.71809579332444
+      ],
+      "objective_gap": -45.92400527676979,
+      "objective_gap_interval95": [
+        -66.02794036919754,
+        -25.820070184342043
+      ],
+      "test_service_failure": 0.1933305555555555,
+      "test_service_failure_interval95": [
+        0.1729499179424966,
+        0.21371119316861442
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.9083793608593912,
+      "demand_mean_error_interval95": [
+        -1.5034894578594344,
+        3.320248179578217
+      ],
+      "demand_quantile_error": 30.534455396178313,
+      "demand_quantile_error_interval95": [
+        24.159829900232666,
+        36.90908089212396
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 6.446336741860279,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.89531570207265,
+      "order_interval95": [
+        78.4882140030528,
+        83.3024174010925
+      ],
+      "train_objective": 362.36486828471703,
+      "train_objective_interval95": [
+        345.11220965121265,
+        379.6175269182214
+      ],
+      "test_mean": 357.01791148211345,
+      "test_mean_interval95": [
+        354.08672188201075,
+        359.94910108221615
+      ],
+      "test_cvar": 1276.5987123541288,
+      "test_cvar_interval95": [
+        1254.2403744391922,
+        1298.9570502690653
+      ],
+      "test_objective": 357.01791148211345,
+      "test_objective_interval95": [
+        354.08672188201075,
+        359.94910108221615
+      ],
+      "objective_gap": -5.346956802603534,
+      "objective_gap_interval95": [
+        -25.012646880538696,
+        14.318733275331626
+      ],
+      "test_service_failure": 0.20825000000000005,
+      "test_service_failure_interval95": [
+        0.196317221493231,
+        0.2201827785067691
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.9179717947602996,
+      "demand_mean_error_interval95": [
+        -1.5282966643406644,
+        3.3642402538612632
+      ],
+      "demand_quantile_error": 1.8334403697136294,
+      "demand_quantile_error_interval95": [
+        -4.5244118265039965,
+        8.191292565931256
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 6.446336741860279,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 103.00473874029562,
+      "order_interval95": [
+        96.4900496030653,
+        109.51942787752594
+      ],
+      "train_objective": 348.64439761022254,
+      "train_objective_interval95": [
+        334.372949139554,
+        362.9158460808911
+      ],
+      "test_mean": 319.5078622166496,
+      "test_mean_interval95": [
+        313.55454366271016,
+        325.461180770589
+      ],
+      "test_cvar": 741.83762139034,
+      "test_cvar_interval95": [
+        690.8589270600839,
+        792.8163157205961
+      ],
+      "test_objective": 319.5078622166496,
+      "test_objective_interval95": [
+        313.55454366271016,
+        325.461180770589
+      ],
+      "objective_gap": -29.136535393572917,
+      "objective_gap_interval95": [
+        -40.42910228046084,
+        -17.843968506684995
+      ],
+      "test_service_failure": 0.08717222222222223,
+      "test_service_failure_interval95": [
+        0.06406298765109975,
+        0.11028145679334472
+      ],
+      "mean_minus_ev": 3.06699920870228,
+      "mean_minus_ev_interval95": [
+        -4.89756302917116,
+        11.031561446575719
+      ],
+      "demand_mean_error": 0.9083793608593912,
+      "demand_mean_error_interval95": [
+        -1.5034894578594344,
+        3.320248179578217
+      ],
+      "demand_quantile_error": 30.534455396178313,
+      "demand_quantile_error_interval95": [
+        24.159829900232666,
+        36.90908089212396
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 17.44665793066671,
+      "service_target_passes": 20,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 103.00473874029562,
+      "order_interval95": [
+        96.4900496030653,
+        109.51942787752594
+      ],
+      "train_objective": 348.64439761022254,
+      "train_objective_interval95": [
+        334.372949139554,
+        362.9158460808911
+      ],
+      "test_mean": 353.90344217626586,
+      "test_mean_interval95": [
+        350.94810440056085,
+        356.85877995197086
+      ],
+      "test_cvar": 1077.627946545238,
+      "test_cvar_interval95": [
+        1018.6614226894513,
+        1136.5944704010246
+      ],
+      "test_objective": 353.90344217626586,
+      "test_objective_interval95": [
+        350.94810440056085,
+        356.85877995197086
+      ],
+      "objective_gap": 5.259044566043345,
+      "objective_gap_interval95": [
+        -8.04299031571662,
+        18.56107944780331
+      ],
+      "test_service_failure": 0.13933611111111113,
+      "test_service_failure_interval95": [
+        0.12148437874142969,
+        0.15718784348079257
+      ],
+      "mean_minus_ev": -3.1144693058477118,
+      "mean_minus_ev_interval95": [
+        -7.3803099818291305,
+        1.1513713701337065
+      ],
+      "demand_mean_error": 0.9179717947602996,
+      "demand_mean_error_interval95": [
+        -1.5282966643406644,
+        3.3642402538612632
+      ],
+      "demand_quantile_error": 1.8334403697136294,
+      "demand_quantile_error_interval95": [
+        -4.5244118265039965,
+        8.191292565931256
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 17.44665793066671,
+      "service_target_passes": 7,
+      "max_fit_violation": 4.547473508864641e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 136.7269190697342,
+      "order_interval95": [
+        134.23113188300348,
+        139.22270625646493
+      ],
+      "train_objective": 725.2285781989877,
+      "train_objective_interval95": [
+        675.6937456116107,
+        774.7634107863648
+      ],
+      "test_mean": 358.3468376338139,
+      "test_mean_interval95": [
+        354.18721978996257,
+        362.5064554776652
+      ],
+      "test_cvar": 518.2861268173177,
+      "test_cvar_interval95": [
+        507.77003974504703,
+        528.8022138895884
+      ],
+      "test_objective": 617.4899010424728,
+      "test_objective_interval95": [
+        615.5503459359406,
+        619.4294561490049
+      ],
+      "objective_gap": -107.73867715651512,
+      "objective_gap_interval95": [
+        -157.68746324889133,
+        -57.78989106413892
+      ],
+      "test_service_failure": 0.012827777777777778,
+      "test_service_failure_interval95": [
+        0.010587490984407115,
+        0.015068064571148442
+      ],
+      "mean_minus_ev": 41.90597462586662,
+      "mean_minus_ev_interval95": [
+        35.524573662753234,
+        48.287375588980005
+      ],
+      "demand_mean_error": 0.9083793608593912,
+      "demand_mean_error_interval95": [
+        -1.5034894578594344,
+        3.320248179578217
+      ],
+      "demand_quantile_error": 30.534455396178313,
+      "demand_quantile_error_interval95": [
+        24.159829900232666,
+        36.90908089212396
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 6.683840839893721,
+      "service_target_passes": 30,
+      "max_fit_violation": 3.410605131648481e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 136.7269190697342,
+      "order_interval95": [
+        134.23113188300348,
+        139.22270625646493
+      ],
+      "train_objective": 725.2285781989877,
+      "train_objective_interval95": [
+        675.6937456116107,
+        774.7634107863648
+      ],
+      "test_mean": 372.8628696959759,
+      "test_mean_interval95": [
+        370.4142308596586,
+        375.31150853229326
+      ],
+      "test_cvar": 774.8876830947429,
+      "test_cvar_interval95": [
+        751.6208186511149,
+        798.1545475383709
+      ],
+      "test_objective": 760.3067112433473,
+      "test_objective_interval95": [
+        751.0104744600312,
+        769.6029480266634
+      ],
+      "objective_gap": 35.07813304435963,
+      "objective_gap_interval95": [
+        -20.686988992136243,
+        90.8432550808555
+      ],
+      "test_service_failure": 0.05242499999999999,
+      "test_service_failure_interval95": [
+        0.04614420639842562,
+        0.058705793601574366
+      ],
+      "mean_minus_ev": 15.844958213862485,
+      "mean_minus_ev_interval95": [
+        11.299755166671796,
+        20.390161261053173
+      ],
+      "demand_mean_error": 0.9179717947602996,
+      "demand_mean_error_interval95": [
+        -1.5282966643406644,
+        3.3642402538612632
+      ],
+      "demand_quantile_error": 1.8334403697136294,
+      "demand_quantile_error_interval95": [
+        -4.5244118265039965,
+        8.191292565931256
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 6.683840839893721,
+      "service_target_passes": 29,
+      "max_fit_violation": 3.410605131648481e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 32,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 29,
+      "order": 111.34808634931979,
+      "order_interval95": [
+        104.31442001865634,
+        118.38175267998324
+      ],
+      "train_objective": 348.5864381362047,
+      "train_objective_interval95": [
+        334.5701877992552,
+        362.6026884731542
+      ],
+      "test_mean": 327.43798094857425,
+      "test_mean_interval95": [
+        320.96146546085123,
+        333.91449643629727
+      ],
+      "test_cvar": 676.610997324659,
+      "test_cvar_interval95": [
+        621.3401606315106,
+        731.8818340178075
+      ],
+      "test_objective": 327.43798094857425,
+      "test_objective_interval95": [
+        320.96146546085123,
+        333.91449643629727
+      ],
+      "objective_gap": -21.1484571876305,
+      "objective_gap_interval95": [
+        -30.48040505810285,
+        -11.816509317158147
+      ],
+      "test_service_failure": 0.06451149425287356,
+      "test_service_failure_interval95": [
+        0.040756250390720464,
+        0.08826673811502665
+      ],
+      "mean_minus_ev": 10.696218264800372,
+      "mean_minus_ev_interval95": [
+        1.6601737022710612,
+        19.732262827329684
+      ],
+      "demand_mean_error": 0.5389704293115815,
+      "demand_mean_error_interval95": [
+        -1.8355834267261386,
+        2.9135242853493013
+      ],
+      "demand_quantile_error": 29.40477632034847,
+      "demand_quantile_error_interval95": [
+        23.245513289140362,
+        35.56403935155658
+      ],
+      "wait_and_see": 242.71626180870558,
+      "wait_and_see_interval95": [
+        242.45771268582368,
+        242.97481093158748
+      ],
+      "order_sd": 18.491173759440972,
+      "service_target_passes": 23,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 32,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 29,
+      "order": 111.34808634931979,
+      "order_interval95": [
+        104.31442001865634,
+        118.38175267998324
+      ],
+      "train_objective": 348.5864381362047,
+      "train_objective_interval95": [
+        334.5701877992552,
+        362.6026884731542
+      ],
+      "test_mean": 356.9966415774542,
+      "test_mean_interval95": [
+        353.9831188101288,
+        360.01016434477964
+      ],
+      "test_cvar": 1002.3396553102458,
+      "test_cvar_interval95": [
+        938.19641175436,
+        1066.4828988661316
+      ],
+      "test_objective": 356.9966415774542,
+      "test_objective_interval95": [
+        353.9831188101288,
+        360.01016434477964
+      ],
+      "objective_gap": 8.410203441249463,
+      "objective_gap_interval95": [
+        -3.9009894504993827,
+        20.72139633299831
+      ],
+      "test_service_failure": 0.11772988505747127,
+      "test_service_failure_interval95": [
+        0.09819560308872516,
+        0.13726416702621738
+      ],
+      "mean_minus_ev": -0.2609348753231028,
+      "mean_minus_ev_interval95": [
+        -5.126966199371786,
+        4.605096448725581
+      ],
+      "demand_mean_error": 0.5448559985127671,
+      "demand_mean_error_interval95": [
+        -1.8646551357258474,
+        2.954367132751382
+      ],
+      "demand_quantile_error": 0.7179764846938844,
+      "demand_quantile_error_interval95": [
+        -5.434297042235675,
+        6.870250011623444
+      ],
+      "wait_and_see": 251.75666372042286,
+      "wait_and_see_interval95": [
+        251.33800124687806,
+        252.17532619396766
+      ],
+      "order_sd": 18.491173759440972,
+      "service_target_passes": 13,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.60615135393415,
+      "order_interval95": [
+        79.50828262460584,
+        81.70402008326246
+      ],
+      "train_objective": 364.3318233873444,
+      "train_objective_interval95": [
+        356.6436592426549,
+        372.0199875320339
+      ],
+      "test_mean": 314.8079542013421,
+      "test_mean_interval95": [
+        313.39341738287806,
+        316.22249101980617
+      ],
+      "test_cvar": 931.8254173186483,
+      "test_cvar_interval95": [
+        922.259759120671,
+        941.3910755166256
+      ],
+      "test_objective": 314.8079542013421,
+      "test_objective_interval95": [
+        313.39341738287806,
+        316.22249101980617
+      ],
+      "objective_gap": -49.52386918600222,
+      "objective_gap_interval95": [
+        -58.46128187385298,
+        -40.58645649815146
+      ],
+      "test_service_failure": 0.19105833333333333,
+      "test_service_failure_interval95": [
+        0.18157508110715725,
+        0.2005415855595094
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.6192150127209156,
+      "demand_mean_error_interval95": [
+        -0.47050074453381463,
+        1.708930769975646
+      ],
+      "demand_quantile_error": 31.061681009264927,
+      "demand_quantile_error_interval95": [
+        27.906698279498535,
+        34.21666373903132
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.940146455170688,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.60615135393415,
+      "order_interval95": [
+        79.50828262460584,
+        81.70402008326246
+      ],
+      "train_objective": 364.3318233873444,
+      "train_objective_interval95": [
+        356.6436592426549,
+        372.0199875320339
+      ],
+      "test_mean": 355.90100311190434,
+      "test_mean_interval95": [
+        354.54178173388294,
+        357.26022448992575
+      ],
+      "test_cvar": 1279.2011914873751,
+      "test_cvar_interval95": [
+        1268.3898633428691,
+        1290.012519631881
+      ],
+      "test_objective": 355.90100311190434,
+      "test_objective_interval95": [
+        354.54178173388294,
+        357.26022448992575
+      ],
+      "objective_gap": -8.430820275440018,
+      "objective_gap_interval95": [
+        -17.185940523015926,
+        0.3242999721358899
+      ],
+      "test_service_failure": 0.2060361111111111,
+      "test_service_failure_interval95": [
+        0.20070863836651445,
+        0.21136358385570772
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.6288074466218239,
+      "demand_mean_error_interval95": [
+        -0.48069032068179984,
+        1.7383052139254476
+      ],
+      "demand_quantile_error": 2.360665982800247,
+      "demand_quantile_error_interval95": [
+        -0.7951151155234908,
+        5.516447081123985
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.940146455170688,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 101.44932495905083,
+      "order_interval95": [
+        98.13350405366315,
+        104.76514586443851
+      ],
+      "train_objective": 354.23093866165794,
+      "train_objective_interval95": [
+        347.3241154637957,
+        361.1377618595202
+      ],
+      "test_mean": 312.4684455568648,
+      "test_mean_interval95": [
+        309.67176859419317,
+        315.2651225195365
+      ],
+      "test_cvar": 745.7977581107676,
+      "test_cvar_interval95": [
+        718.3908591861758,
+        773.2046570353594
+      ],
+      "test_objective": 312.4684455568648,
+      "test_objective_interval95": [
+        309.67176859419317,
+        315.2651225195365
+      ],
+      "objective_gap": -41.76249310479316,
+      "objective_gap_interval95": [
+        -47.079294197149935,
+        -36.44569201243638
+      ],
+      "test_service_failure": 0.07690833333333334,
+      "test_service_failure_interval95": [
+        0.06549916695719618,
+        0.0883174997094705
+      ],
+      "mean_minus_ev": -2.3395086444772915,
+      "mean_minus_ev_interval95": [
+        -6.0992304540038615,
+        1.4202131650492786
+      ],
+      "demand_mean_error": 0.6192150127209156,
+      "demand_mean_error_interval95": [
+        -0.47050074453381463,
+        1.708930769975646
+      ],
+      "demand_quantile_error": 31.061681009264927,
+      "demand_quantile_error_interval95": [
+        27.906698279498535,
+        34.21666373903132
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 8.879931471334473,
+      "service_target_passes": 25,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 101.44932495905083,
+      "order_interval95": [
+        98.13350405366315,
+        104.76514586443851
+      ],
+      "train_objective": 354.23093866165794,
+      "train_objective_interval95": [
+        347.3241154637957,
+        361.1377618595202
+      ],
+      "test_mean": 349.623324426338,
+      "test_mean_interval95": [
+        348.4012799596312,
+        350.8453688930448
+      ],
+      "test_cvar": 1091.6126290413254,
+      "test_cvar_interval95": [
+        1061.1884794579225,
+        1122.0367786247282
+      ],
+      "test_objective": 349.623324426338,
+      "test_objective_interval95": [
+        348.4012799596312,
+        350.8453688930448
+      ],
+      "objective_gap": -4.60761423532,
+      "objective_gap_interval95": [
+        -11.034501374676907,
+        1.8192729040369073
+      ],
+      "test_service_failure": 0.14129166666666665,
+      "test_service_failure_interval95": [
+        0.13308636285983375,
+        0.14949697047349955
+      ],
+      "mean_minus_ev": -6.277678685566338,
+      "mean_minus_ev_interval95": [
+        -8.111940588153788,
+        -4.443416782978888
+      ],
+      "demand_mean_error": 0.6288074466218239,
+      "demand_mean_error_interval95": [
+        -0.48069032068179984,
+        1.7383052139254476
+      ],
+      "demand_quantile_error": 2.360665982800247,
+      "demand_quantile_error_interval95": [
+        -0.7951151155234908,
+        5.516447081123985
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 8.879931471334473,
+      "service_target_passes": 1,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 756.9293259203549,
+      "train_objective_interval95": [
+        733.9924133704557,
+        779.8662384702542
+      ],
+      "test_mean": 363.84390376714117,
+      "test_mean_interval95": [
+        363.69560215745156,
+        363.9922053768308
+      ],
+      "test_cvar": 505.24608014389497,
+      "test_cvar_interval95": [
+        502.6800929536842,
+        507.81206733410573
+      ],
+      "test_objective": 616.4669438390887,
+      "test_objective_interval95": [
+        615.049804147964,
+        617.8840835302134
+      ],
+      "objective_gap": -140.46238208126644,
+      "objective_gap_interval95": [
+        -163.30279535963658,
+        -117.6219688028963
+      ],
+      "test_service_failure": 0.010130555555555556,
+      "test_service_failure_interval95": [
+        0.009848104887385033,
+        0.010413006223726078
+      ],
+      "mean_minus_ev": 49.03594956579902,
+      "mean_minus_ev_interval95": [
+        47.61733844048129,
+        50.454560691116754
+      ],
+      "demand_mean_error": 0.6192150127209156,
+      "demand_mean_error_interval95": [
+        -0.47050074453381463,
+        1.708930769975646
+      ],
+      "demand_quantile_error": 31.061681009264927,
+      "demand_quantile_error_interval95": [
+        27.906698279498535,
+        34.21666373903132
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 756.9293259203549,
+      "train_objective_interval95": [
+        733.9924133704557,
+        779.8662384702542
+      ],
+      "test_mean": 376.2538167182603,
+      "test_mean_interval95": [
+        375.97876174751434,
+        376.5288716890062
+      ],
+      "test_cvar": 745.6518292650585,
+      "test_cvar_interval95": [
+        741.8179688165832,
+        749.4856897135338
+      ],
+      "test_objective": 749.0797313507895,
+      "test_objective_interval95": [
+        746.9161595708058,
+        751.2433031307733
+      ],
+      "objective_gap": -7.849594569565488,
+      "objective_gap_interval95": [
+        -30.764119357305063,
+        15.064930218174089
+      ],
+      "test_service_failure": 0.04452222222222222,
+      "test_service_failure_interval95": [
+        0.04391294921654773,
+        0.04513149522789671
+      ],
+      "mean_minus_ev": 20.352813606356015,
+      "mean_minus_ev_interval95": [
+        19.123607011134574,
+        21.582020201577457
+      ],
+      "demand_mean_error": 0.6288074466218239,
+      "demand_mean_error_interval95": [
+        -0.48069032068179984,
+        1.7383052139254476
+      ],
+      "demand_quantile_error": 2.360665982800247,
+      "demand_quantile_error_interval95": [
+        -0.7951151155234908,
+        5.516447081123985
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 128,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 121.37894769428577,
+      "order_interval95": [
+        118.00476922751338,
+        124.75312616105816
+      ],
+      "train_objective": 361.01554883867834,
+      "train_objective_interval95": [
+        354.0308128443703,
+        368.0002848329864
+      ],
+      "test_mean": 333.8846164424397,
+      "test_mean_interval95": [
+        329.05471400702544,
+        338.714518877854
+      ],
+      "test_cvar": 591.9505482455529,
+      "test_cvar_interval95": [
+        570.3926215822796,
+        613.5084749088262
+      ],
+      "test_objective": 333.8846164424397,
+      "test_objective_interval95": [
+        329.05471400702544,
+        338.714518877854
+      ],
+      "objective_gap": -27.130932396238737,
+      "objective_gap_interval95": [
+        -30.075652272716766,
+        -24.18621251976071
+      ],
+      "test_service_failure": 0.029116666666666666,
+      "test_service_failure_interval95": [
+        0.02390146552434913,
+        0.0343318678089842
+      ],
+      "mean_minus_ev": 19.076662241097566,
+      "mean_minus_ev_interval95": [
+        13.143255100504685,
+        25.010069381690446
+      ],
+      "demand_mean_error": 0.6192150127209156,
+      "demand_mean_error_interval95": [
+        -0.47050074453381463,
+        1.708930769975646
+      ],
+      "demand_quantile_error": 31.061681009264927,
+      "demand_quantile_error_interval95": [
+        27.906698279498535,
+        34.21666373903132
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 9.036215891005163,
+      "service_target_passes": 30,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 128,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 121.37894769428577,
+      "order_interval95": [
+        118.00476922751338,
+        124.75312616105816
+      ],
+      "train_objective": 361.01554883867834,
+      "train_objective_interval95": [
+        354.0308128443703,
+        368.0002848329864
+      ],
+      "test_mean": 358.57150612291264,
+      "test_mean_interval95": [
+        356.11617989875975,
+        361.0268323470655
+      ],
+      "test_cvar": 912.2460244242105,
+      "test_cvar_interval95": [
+        881.1821224185458,
+        943.3099264298753
+      ],
+      "test_objective": 358.57150612291264,
+      "test_objective_interval95": [
+        356.11617989875975,
+        361.0268323470655
+      ],
+      "objective_gap": -2.4440427157658027,
+      "objective_gap_interval95": [
+        -7.2109377277791165,
+        2.322852296247511
+      ],
+      "test_service_failure": 0.09027500000000001,
+      "test_service_failure_interval95": [
+        0.0813805190569596,
+        0.09916948094304041
+      ],
+      "mean_minus_ev": 2.670503011008299,
+      "mean_minus_ev_interval95": [
+        -0.7257237178746632,
+        6.066729739891261
+      ],
+      "demand_mean_error": 0.6288074466218239,
+      "demand_mean_error_interval95": [
+        -0.48069032068179984,
+        1.7383052139254476
+      ],
+      "demand_quantile_error": 2.360665982800247,
+      "demand_quantile_error_interval95": [
+        -0.7951151155234908,
+        5.516447081123985
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 9.036215891005163,
+      "service_target_passes": 18,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.297798614848,
+      "order_interval95": [
+        79.72096940641494,
+        80.87462782328107
+      ],
+      "train_objective": 357.6303712530778,
+      "train_objective_interval95": [
+        353.826480904547,
+        361.43426160160857
+      ],
+      "test_mean": 314.83397445422713,
+      "test_mean_interval95": [
+        314.01358549566845,
+        315.6543634127858
+      ],
+      "test_cvar": 934.6005919704239,
+      "test_cvar_interval95": [
+        928.7748681981867,
+        940.4263157426611
+      ],
+      "test_objective": 314.83397445422713,
+      "test_objective_interval95": [
+        314.01358549566845,
+        315.6543634127858
+      ],
+      "objective_gap": -42.79639679885069,
+      "objective_gap_interval95": [
+        -47.29747377504777,
+        -38.2953198226536
+      ],
+      "test_service_failure": 0.19293055555555558,
+      "test_service_failure_interval95": [
+        0.18798243444157706,
+        0.1978786766695341
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.3108622736347437,
+      "demand_mean_error_interval95": [
+        -0.2615111599164056,
+        0.8832357071858931
+      ],
+      "demand_quantile_error": 28.973258005325025,
+      "demand_quantile_error_interval95": [
+        27.603750188908165,
+        30.342765821741885
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 1.5447769911900184,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.297798614848,
+      "order_interval95": [
+        79.72096940641494,
+        80.87462782328107
+      ],
+      "train_objective": 357.6303712530778,
+      "train_objective_interval95": [
+        353.826480904547,
+        361.43426160160857
+      ],
+      "test_mean": 355.9695168773993,
+      "test_mean_interval95": [
+        354.85001450200235,
+        357.0890192527963
+      ],
+      "test_cvar": 1281.9763661391507,
+      "test_cvar_interval95": [
+        1275.2826160936627,
+        1288.6701161846388
+      ],
+      "test_objective": 355.9695168773993,
+      "test_objective_interval95": [
+        354.85001450200235,
+        357.0890192527963
+      ],
+      "objective_gap": -1.6608543756785232,
+      "objective_gap_interval95": [
+        -6.3204957232377375,
+        2.9987869718806905
+      ],
+      "test_service_failure": 0.20648333333333332,
+      "test_service_failure_interval95": [
+        0.20338469721749033,
+        0.20958196944917631
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.32045470753565203,
+      "demand_mean_error_interval95": [
+        -0.2914140226423177,
+        0.9323234377136218
+      ],
+      "demand_quantile_error": 0.27224297886034116,
+      "demand_quantile_error_interval95": [
+        -1.208051778450467,
+        1.7525377361711492
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 1.5447769911900184,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 98.60131750569458,
+      "order_interval95": [
+        97.06679971258455,
+        100.13583529880461
+      ],
+      "train_objective": 348.80286684411635,
+      "train_objective_interval95": [
+        345.47904602636595,
+        352.12668766186675
+      ],
+      "test_mean": 309.1926065936164,
+      "test_mean_interval95": [
+        308.29451320936084,
+        310.09069997787196
+      ],
+      "test_cvar": 769.8689219528047,
+      "test_cvar_interval95": [
+        756.0988757717998,
+        783.6389681338096
+      ],
+      "test_objective": 309.1926065936164,
+      "test_objective_interval95": [
+        308.29451320936084,
+        310.09069997787196
+      ],
+      "objective_gap": -39.61026025049996,
+      "objective_gap_interval95": [
+        -42.32213622140072,
+        -36.898384279599206
+      ],
+      "test_service_failure": 0.08312499999999998,
+      "test_service_failure_interval95": [
+        0.07705780924928511,
+        0.08919219075071484
+      ],
+      "mean_minus_ev": -5.641367860610705,
+      "mean_minus_ev_interval95": [
+        -7.11103246673898,
+        -4.171703254482431
+      ],
+      "demand_mean_error": 0.3108622736347437,
+      "demand_mean_error_interval95": [
+        -0.2615111599164056,
+        0.8832357071858931
+      ],
+      "demand_quantile_error": 28.973258005325025,
+      "demand_quantile_error_interval95": [
+        27.603750188908165,
+        30.342765821741885
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 4.109514124306218,
+      "service_target_passes": 26,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 98.60131750569458,
+      "order_interval95": [
+        97.06679971258455,
+        100.13583529880461
+      ],
+      "train_objective": 348.80286684411635,
+      "train_objective_interval95": [
+        345.47904602636595,
+        352.12668766186675
+      ],
+      "test_mean": 348.32642174240107,
+      "test_mean_interval95": [
+        347.7051000190387,
+        348.94774346576344
+      ],
+      "test_cvar": 1117.2446961215317,
+      "test_cvar_interval95": [
+        1102.4989031929886,
+        1131.9904890500748
+      ],
+      "test_objective": 348.32642174240107,
+      "test_objective_interval95": [
+        347.7051000190387,
+        348.94774346576344
+      ],
+      "objective_gap": -0.4764451017153116,
+      "objective_gap_interval95": [
+        -3.9321855357870934,
+        2.97929533235647
+      ],
+      "test_service_failure": 0.14780555555555555,
+      "test_service_failure_interval95": [
+        0.14383804206615694,
+        0.15177306904495416
+      ],
+      "mean_minus_ev": -7.643095134998243,
+      "mean_minus_ev_interval95": [
+        -8.425439694376612,
+        -6.860750575619872
+      ],
+      "demand_mean_error": 0.32045470753565203,
+      "demand_mean_error_interval95": [
+        -0.2914140226423177,
+        0.9323234377136218
+      ],
+      "demand_quantile_error": 0.27224297886034116,
+      "demand_quantile_error_interval95": [
+        -1.208051778450467,
+        1.7525377361711492
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 4.109514124306218,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 749.4559348646088,
+      "train_objective_interval95": [
+        737.1078193888411,
+        761.8040503403765
+      ],
+      "test_mean": 363.84390376714117,
+      "test_mean_interval95": [
+        363.69560215745156,
+        363.9922053768308
+      ],
+      "test_cvar": 505.24608014389497,
+      "test_cvar_interval95": [
+        502.6800929536842,
+        507.81206733410573
+      ],
+      "test_objective": 616.4669438390887,
+      "test_objective_interval95": [
+        615.049804147964,
+        617.8840835302134
+      ],
+      "objective_gap": -132.9889910255204,
+      "objective_gap_interval95": [
+        -144.96137559256772,
+        -121.01660645847305
+      ],
+      "test_service_failure": 0.010130555555555556,
+      "test_service_failure_interval95": [
+        0.009848104887385033,
+        0.010413006223726078
+      ],
+      "mean_minus_ev": 49.00992931291401,
+      "mean_minus_ev_interval95": [
+        48.208100877744016,
+        49.811757748084005
+      ],
+      "demand_mean_error": 0.3108622736347437,
+      "demand_mean_error_interval95": [
+        -0.2615111599164056,
+        0.8832357071858931
+      ],
+      "demand_quantile_error": 28.973258005325025,
+      "demand_quantile_error_interval95": [
+        27.603750188908165,
+        30.342765821741885
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 749.4559348646088,
+      "train_objective_interval95": [
+        737.1078193888411,
+        761.8040503403765
+      ],
+      "test_mean": 376.2538167182603,
+      "test_mean_interval95": [
+        375.97876174751434,
+        376.5288716890062
+      ],
+      "test_cvar": 745.6518292650585,
+      "test_cvar_interval95": [
+        741.8179688165832,
+        749.4856897135338
+      ],
+      "test_objective": 749.0797313507895,
+      "test_objective_interval95": [
+        746.9161595708058,
+        751.2433031307733
+      ],
+      "objective_gap": -0.376203513819424,
+      "objective_gap_interval95": [
+        -12.615419489077563,
+        11.863012461438714
+      ],
+      "test_service_failure": 0.04452222222222222,
+      "test_service_failure_interval95": [
+        0.04391294921654773,
+        0.04513149522789671
+      ],
+      "mean_minus_ev": 20.28429984086103,
+      "mean_minus_ev_interval95": [
+        19.340398591510848,
+        21.228201090211215
+      ],
+      "demand_mean_error": 0.32045470753565203,
+      "demand_mean_error_interval95": [
+        -0.2914140226423177,
+        0.9323234377136218
+      ],
+      "demand_quantile_error": 0.27224297886034116,
+      "demand_quantile_error_interval95": [
+        -1.208051778450467,
+        1.7525377361711492
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 512,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 117.5355304182254,
+      "order_interval95": [
+        116.06874779330305,
+        119.00231304314777
+      ],
+      "train_objective": 355.14239325054103,
+      "train_objective_interval95": [
+        351.91009845118367,
+        358.3746880498984
+      ],
+      "test_mean": 327.55154274962416,
+      "test_mean_interval95": [
+        325.53526755751943,
+        329.5678179417289
+      ],
+      "test_cvar": 611.5447551260119,
+      "test_cvar_interval95": [
+        600.7808373960302,
+        622.3086728559936
+      ],
+      "test_objective": 327.55154274962416,
+      "test_objective_interval95": [
+        325.53526755751943,
+        329.5678179417289
+      ],
+      "objective_gap": -27.59085050091693,
+      "objective_gap_interval95": [
+        -29.11607582886145,
+        -26.065625172972407
+      ],
+      "test_service_failure": 0.032372222222222226,
+      "test_service_failure_interval95": [
+        0.02996335461639367,
+        0.03478108982805078
+      ],
+      "mean_minus_ev": 12.717568295397067,
+      "mean_minus_ev_interval95": [
+        9.989020071844282,
+        15.446116518949852
+      ],
+      "demand_mean_error": 0.3108622736347437,
+      "demand_mean_error_interval95": [
+        -0.2615111599164056,
+        0.8832357071858931
+      ],
+      "demand_quantile_error": 28.973258005325025,
+      "demand_quantile_error_interval95": [
+        27.603750188908165,
+        30.342765821741885
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 3.9281160123851198,
+      "service_target_passes": 30,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 512,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 117.5355304182254,
+      "order_interval95": [
+        116.06874779330305,
+        119.00231304314777
+      ],
+      "train_objective": 355.14239325054103,
+      "train_objective_interval95": [
+        351.91009845118367,
+        358.3746880498984
+      ],
+      "test_mean": 355.027327621072,
+      "test_mean_interval95": [
+        354.04799482087077,
+        356.00666042127324
+      ],
+      "test_cvar": 946.8367799087539,
+      "test_cvar_interval95": [
+        932.8751112031259,
+        960.7984486143819
+      ],
+      "test_objective": 355.027327621072,
+      "test_objective_interval95": [
+        354.04799482087077,
+        356.00666042127324
+      ],
+      "objective_gap": -0.11506562946908047,
+      "objective_gap_interval95": [
+        -2.632543228459414,
+        2.4024119695212534
+      ],
+      "test_service_failure": 0.10102777777777779,
+      "test_service_failure_interval95": [
+        0.0966987721275955,
+        0.10535678342796007
+      ],
+      "mean_minus_ev": -0.9421892563272688,
+      "mean_minus_ev_interval95": [
+        -2.589815401175129,
+        0.7054368885205914
+      ],
+      "demand_mean_error": 0.32045470753565203,
+      "demand_mean_error_interval95": [
+        -0.2914140226423177,
+        0.9323234377136218
+      ],
+      "demand_quantile_error": 0.27224297886034116,
+      "demand_quantile_error_interval95": [
+        -1.208051778450467,
+        1.7525377361711492
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 3.9281160123851198,
+      "service_target_passes": 13,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.2788608719594,
+      "order_interval95": [
+        79.90553006960715,
+        80.65219167431164
+      ],
+      "train_objective": 358.33169340025665,
+      "train_objective_interval95": [
+        355.6623252581253,
+        361.001061542388
+      ],
+      "test_mean": 314.7757874786841,
+      "test_mean_interval95": [
+        314.08038210067167,
+        315.4711928566965
+      ],
+      "test_cvar": 934.7710316564213,
+      "test_cvar_interval95": [
+        929.4149307335667,
+        940.1271325792759
+      ],
+      "test_objective": 314.7757874786841,
+      "test_objective_interval95": [
+        314.08038210067167,
+        315.4711928566965
+      ],
+      "objective_gap": -43.5559059215724,
+      "objective_gap_interval95": [
+        -46.693244842405676,
+        -40.41856700073913
+      ],
+      "test_service_failure": 0.19289166666666668,
+      "test_service_failure_interval95": [
+        0.18967855829931232,
+        0.19610477503402104
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.29192453074614283,
+      "demand_mean_error_interval95": [
+        -0.08808713799232115,
+        0.6719361994846068
+      ],
+      "demand_quantile_error": 28.833475196819776,
+      "demand_quantile_error_interval95": [
+        27.58641794916235,
+        30.080532444477203
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 0.9997982507558489,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "expected_value",
+      "attempted": 30,
+      "solved": 30,
+      "order": 80.2788608719594,
+      "order_interval95": [
+        79.90553006960715,
+        80.65219167431164
+      ],
+      "train_objective": 358.33169340025665,
+      "train_objective_interval95": [
+        355.6623252581253,
+        361.001061542388
+      ],
+      "test_mean": 355.9328055486132,
+      "test_mean_interval95": [
+        354.93992691396375,
+        356.92568418326266
+      ],
+      "test_cvar": 1282.1468058251478,
+      "test_cvar_interval95": [
+        1277.1667034221905,
+        1287.126908228105
+      ],
+      "test_objective": 355.9328055486132,
+      "test_objective_interval95": [
+        354.93992691396375,
+        356.92568418326266
+      ],
+      "objective_gap": -2.398887851643364,
+      "objective_gap_interval95": [
+        -5.782795257452432,
+        0.9850195541657039
+      ],
+      "test_service_failure": 0.20647222222222225,
+      "test_service_failure_interval95": [
+        0.2041740456243877,
+        0.2087703988200568
+      ],
+      "mean_minus_ev": 0.0,
+      "mean_minus_ev_interval95": [
+        0.0,
+        0.0
+      ],
+      "demand_mean_error": 0.30151696464705113,
+      "demand_mean_error_interval95": [
+        -0.11419857811447631,
+        0.7172325074085786
+      ],
+      "demand_quantile_error": 0.13246017035509491,
+      "demand_quantile_error_interval95": [
+        -1.2273263710037745,
+        1.4922467117139644
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 0.9997982507558489,
+      "service_target_passes": 0,
+      "max_fit_violation": 0.0,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 98.73264527168271,
+      "order_interval95": [
+        97.75377603018266,
+        99.71151451318276
+      ],
+      "train_objective": 349.44254103509417,
+      "train_objective_interval95": [
+        346.96262664409625,
+        351.9224554260921
+      ],
+      "test_mean": 308.93975905923617,
+      "test_mean_interval95": [
+        308.3745229133103,
+        309.50499520516206
+      ],
+      "test_cvar": 768.6869720589115,
+      "test_cvar_interval95": [
+        759.0828180459287,
+        778.2911260718943
+      ],
+      "test_objective": 308.93975905923617,
+      "test_objective_interval95": [
+        308.3745229133103,
+        309.50499520516206
+      ],
+      "objective_gap": -40.502781975857964,
+      "objective_gap_interval95": [
+        -42.663382983420824,
+        -38.342180968295104
+      ],
+      "test_service_failure": 0.08179722222222223,
+      "test_service_failure_interval95": [
+        0.07765737768890521,
+        0.08593706675553925
+      ],
+      "mean_minus_ev": -5.83602841944792,
+      "mean_minus_ev_interval95": [
+        -6.735219601489083,
+        -4.936837237406756
+      ],
+      "demand_mean_error": 0.29192453074614283,
+      "demand_mean_error_interval95": [
+        -0.08808713799232115,
+        0.6719361994846068
+      ],
+      "demand_quantile_error": 28.833475196819776,
+      "demand_quantile_error_interval95": [
+        27.58641794916235,
+        30.080532444477203
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.6214599738465982,
+      "service_target_passes": 28,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "mean_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 98.73264527168271,
+      "order_interval95": [
+        97.75377603018266,
+        99.71151451318276
+      ],
+      "train_objective": 349.44254103509417,
+      "train_objective_interval95": [
+        346.96262664409625,
+        351.9224554260921
+      ],
+      "test_mean": 348.1359298440712,
+      "test_mean_interval95": [
+        347.51421464784073,
+        348.75764504030167
+      ],
+      "test_cvar": 1116.0627462276384,
+      "test_cvar_interval95": [
+        1106.7274120129966,
+        1125.3980804422802
+      ],
+      "test_objective": 348.1359298440712,
+      "test_objective_interval95": [
+        347.51421464784073,
+        348.75764504030167
+      ],
+      "objective_gap": -1.3066111910229778,
+      "objective_gap_interval95": [
+        -4.0217408712227884,
+        1.408518489176833
+      ],
+      "test_service_failure": 0.14733888888888888,
+      "test_service_failure_interval95": [
+        0.14460789155862921,
+        0.15006988621914855
+      ],
+      "mean_minus_ev": -7.796875704541963,
+      "mean_minus_ev_interval95": [
+        -8.34080942029417,
+        -7.2529419887897575
+      ],
+      "demand_mean_error": 0.30151696464705113,
+      "demand_mean_error_interval95": [
+        -0.11419857811447631,
+        0.7172325074085786
+      ],
+      "demand_quantile_error": 0.13246017035509491,
+      "demand_quantile_error_interval95": [
+        -1.2273263710037745,
+        1.4922467117139644
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.6214599738465982,
+      "service_target_passes": 0,
+      "max_fit_violation": 2.2737367544323206e-13,
+      "max_balance_residual": 2.842170943040401e-14
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 748.6863241830841,
+      "train_objective_interval95": [
+        738.227484409456,
+        759.1451639567123
+      ],
+      "test_mean": 363.84390376714117,
+      "test_mean_interval95": [
+        363.69560215745156,
+        363.9922053768308
+      ],
+      "test_cvar": 505.24608014389497,
+      "test_cvar_interval95": [
+        502.6800929536842,
+        507.81206733410573
+      ],
+      "test_objective": 616.4669438390887,
+      "test_objective_interval95": [
+        615.049804147964,
+        617.8840835302134
+      ],
+      "objective_gap": -132.21938034399543,
+      "objective_gap_interval95": [
+        -142.6784328091286,
+        -121.76032787886227
+      ],
+      "test_service_failure": 0.010130555555555556,
+      "test_service_failure_interval95": [
+        0.009848104887385033,
+        0.010413006223726078
+      ],
+      "mean_minus_ev": 49.068116288456984,
+      "mean_minus_ev_interval95": [
+        48.433444147684625,
+        49.702788429229344
+      ],
+      "demand_mean_error": 0.29192453074614283,
+      "demand_mean_error_interval95": [
+        -0.08808713799232115,
+        0.6719361994846068
+      ],
+      "demand_quantile_error": 28.833475196819776,
+      "demand_quantile_error_interval95": [
+        27.58641794916235,
+        30.080532444477203
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "mean_cvar_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 140.0,
+      "order_interval95": [
+        140.0,
+        140.0
+      ],
+      "train_objective": 748.6863241830841,
+      "train_objective_interval95": [
+        738.227484409456,
+        759.1451639567123
+      ],
+      "test_mean": 376.2538167182603,
+      "test_mean_interval95": [
+        375.97876174751434,
+        376.5288716890062
+      ],
+      "test_cvar": 745.6518292650585,
+      "test_cvar_interval95": [
+        741.8179688165832,
+        749.4856897135338
+      ],
+      "test_objective": 749.0797313507895,
+      "test_objective_interval95": [
+        746.9161595708058,
+        751.2433031307733
+      ],
+      "objective_gap": 0.39340716770554235,
+      "objective_gap_interval95": [
+        -10.187877397111926,
+        10.97469173252301
+      ],
+      "test_service_failure": 0.04452222222222222,
+      "test_service_failure_interval95": [
+        0.04391294921654773,
+        0.04513149522789671
+      ],
+      "mean_minus_ev": 20.321011169647146,
+      "mean_minus_ev_interval95": [
+        19.512470598306344,
+        21.12955174098795
+      ],
+      "demand_mean_error": 0.30151696464705113,
+      "demand_mean_error_interval95": [
+        -0.11419857811447631,
+        0.7172325074085786
+      ],
+      "demand_quantile_error": 0.13246017035509491,
+      "demand_quantile_error_interval95": [
+        -1.2273263710037745,
+        1.4922467117139644
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 0.0,
+      "service_target_passes": 30,
+      "max_fit_violation": 2.842170943040401e-14,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "smooth",
+      "train_size": 1024,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 118.21048526753678,
+      "order_interval95": [
+        117.13101845602174,
+        119.28995207905183
+      ],
+      "train_objective": 355.9060334274285,
+      "train_objective_interval95": [
+        353.4685639625231,
+        358.3435028923339
+      ],
+      "test_mean": 328.38240654635985,
+      "test_mean_interval95": [
+        326.9330370956514,
+        329.8317759970683
+      ],
+      "test_cvar": 606.3451869762413,
+      "test_cvar_interval95": [
+        597.311947900774,
+        615.3784260517085
+      ],
+      "test_objective": 328.38240654635985,
+      "test_objective_interval95": [
+        326.9330370956514,
+        329.8317759970683
+      ],
+      "objective_gap": -27.523626881068633,
+      "objective_gap_interval95": [
+        -28.86567402252848,
+        -26.181579739608786
+      ],
+      "test_service_failure": 0.031066666666666666,
+      "test_service_failure_interval95": [
+        0.029124165981092243,
+        0.03300916735224109
+      ],
+      "mean_minus_ev": 13.606619067675764,
+      "mean_minus_ev_interval95": [
+        11.714696234853376,
+        15.498541900498152
+      ],
+      "demand_mean_error": 0.29192453074614283,
+      "demand_mean_error_interval95": [
+        -0.08808713799232115,
+        0.6719361994846068
+      ],
+      "demand_quantile_error": 28.833475196819776,
+      "demand_quantile_error_interval95": [
+        27.58641794916235,
+        30.080532444477203
+      ],
+      "wait_and_see": 242.73219609928444,
+      "wait_and_see_interval95": [
+        242.48068111439187,
+        242.983711084177
+      ],
+      "order_sd": 2.890865214179226,
+      "service_target_passes": 30,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 0.0
+    },
+    {
+      "training_model": "burst",
+      "evaluation_model": "burst",
+      "train_size": 1024,
+      "policy": "service_saa",
+      "attempted": 30,
+      "solved": 30,
+      "order": 118.21048526753678,
+      "order_interval95": [
+        117.13101845602174,
+        119.28995207905183
+      ],
+      "train_objective": 355.9060334274285,
+      "train_objective_interval95": [
+        353.4685639625231,
+        358.3435028923339
+      ],
+      "test_mean": 355.3728441346536,
+      "test_mean_interval95": [
+        354.61841613772367,
+        356.1272721315835
+      ],
+      "test_cvar": 940.7621862649517,
+      "test_cvar_interval95": [
+        930.5728529187514,
+        950.9515196111519
+      ],
+      "test_objective": 355.3728441346536,
+      "test_objective_interval95": [
+        354.61841613772367,
+        356.1272721315835
+      ],
+      "objective_gap": -0.5331892927750062,
+      "objective_gap_interval95": [
+        -2.5639188377119035,
+        1.4975402521618912
+      ],
+      "test_service_failure": 0.0992388888888889,
+      "test_service_failure_interval95": [
+        0.09593242285627603,
+        0.10254535492150178
+      ],
+      "mean_minus_ev": -0.5599614139596402,
+      "mean_minus_ev_interval95": [
+        -1.7812124521901649,
+        0.6612896242708844
+      ],
+      "demand_mean_error": 0.30151696464705113,
+      "demand_mean_error_interval95": [
+        -0.11419857811447631,
+        0.7172325074085786
+      ],
+      "demand_quantile_error": 0.13246017035509491,
+      "demand_quantile_error_interval95": [
+        -1.2273263710037745,
+        1.4922467117139644
+      ],
+      "wait_and_see": 251.76438645707918,
+      "wait_and_see_interval95": [
+        251.36023873084676,
+        252.1685341833116
+      ],
+      "order_sd": 2.890865214179226,
+      "service_target_passes": 19,
+      "max_fit_violation": 1.1368683772161603e-13,
+      "max_balance_residual": 0.0
+    }
+  ],
+  "interval_unit": "Independent paired training/evaluation replication; approximate two-sided 95% t intervals conditional on successful fits.",
+  "service_target": "Observed unserved-demand frequency <= service_epsilon on the holdout; mass balance checked separately.",
+  "order_units": "regular units committed before demand",
+  "cost_units": "cost per planning period"
+}

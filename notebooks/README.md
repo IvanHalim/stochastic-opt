@@ -1,5 +1,7 @@
 # Focused notebook curriculum
 
+For a first pass, work through **09 → 07 → 20 → 10 → 12 → 17 → 18**. This sequence takes one decision from expected cost to tail risk, recourse, sampling uncertainty, feasibility and portfolio accounting. Lessons 01–06 develop the probability and process background. The remaining lessons explore alternative models and objectives. Each exercise has an executable solution.
+
 Install the project with `python -m pip install -e ".[learn]"`. Each lesson can run independently; the master notebook contains the source definitions inline.
 
 1. [Probability and sampling](01_probability_sampling.ipynb) — How does a distributional assumption change simulated outcomes?

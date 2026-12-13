@@ -28,8 +28,32 @@ def main(argv=None):
     operations.add_argument('--out',default='outputs/operations')
     app=sub.add_parser('serve');app.add_argument('--results');app.add_argument('--port',type=int,default=8768)
     report=sub.add_parser('report');report.add_argument('results');report.add_argument('--out',default='outputs/report.html')
+    procurement=sub.add_parser('procurement',help='solve a two-stage demand distribution and compare information timing')
+    procurement.add_argument('--demand',type=float,nargs='+',default=[40,80,140])
+    procurement.add_argument('--weights',type=float,nargs='+')
+    procurement.add_argument('--out',default='outputs/procurement.json')
+    study=sub.add_parser('study',help='run replicated out-of-sample procurement experiments')
+    study.add_argument('--config',required=True,type=Path)
+    study.add_argument('--out',default='outputs/study')
     args=parser.parse_args(argv)
     try:
+        if args.command=='study':
+            from .study import save_study
+            print('Saved',save_study(json.loads(args.config.read_text()),args.out))
+            return
+        if args.command=='procurement':
+            from .applications.procurement import Procurement
+            problem=Procurement()
+            solution=problem.solve(args.demand,args.weights)
+            dispatch=problem.recourse(solution['order'],args.demand)
+            output=dict(demand=args.demand,weights=args.weights,solution=solution,
+                        recourse={k:v.tolist() if hasattr(v,'tolist') else v for k,v in dispatch.items()},
+                        references=problem.references(args.demand,args.weights))
+            target=Path(args.out)
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_text(json.dumps(output,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+            print('Saved',target)
+            return
         if args.command=='demo':bundle=demo_bundle(args.seed,args.scenarios)
         elif args.command=='finance':
             history=read_returns_csv(args.csv) if args.csv else synthetic_history(seed=args.seed)

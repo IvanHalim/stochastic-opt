@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import textwrap
+from worked_lessons import WORKSHOPS, SOLUTIONS
 ROOT=Path(__file__).resolve().parents[1];PACKAGE=ROOT/'stochastic_opt'
 cells=[]
 def md(text):cells.append(dict(cell_type='markdown',metadata={},source=textwrap.dedent(text).strip()))
@@ -22,12 +23,14 @@ def save(path,items):
     nb=dict(cells=items,nbformat=4,nbformat_minor=5,metadata=dict(kernelspec=dict(display_name='Python 3 (ipykernel)',language='python',name='python3'),language_info=dict(name='python')))
     if path.name.startswith('Build_'):
         nb['metadata']['source_sha256']={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(PACKAGE.rglob('*')) if p.is_file() and p.suffix in ('.py','.html')}
+        for filename in ['tools/build_notebooks.py','tools/worked_lessons.py']:
+            nb['metadata']['source_sha256'][filename]=hashlib.sha256((ROOT/filename).read_bytes()).hexdigest()
     path.write_text(json.dumps(nb,indent=1,ensure_ascii=False)+'\n')
 
 md(r'''# Build Stochastic Opt, step by step
 **Model uncertainty → simulate outcomes → measure risk → choose a decision → test it on unseen outcomes.**
 
-Finance is our main case study, but the core accepts scenario losses for any decision problem. We also build inventory, uncertain project-duration and server-capacity applications. The code below contains the real implementations inline and runs without importing the project package.
+We develop the same expected-loss and tail-risk objectives for reserving supplies and allocating a portfolio. Inventory, uncertain project duration and server capacity provide further examples of finite decisions. The code below contains the real implementations inline and runs without importing the project package.
 
 Read each explanation, predict what will happen, then run its code. The companion `notebooks/` directory contains the 22 focused lessons from the proposed curriculum. Those lessons use the package; this master notebook builds it from its constituent definitions.
 
@@ -40,6 +43,7 @@ A loss is larger when an outcome is worse; a negative loss is a gain. Returns ar
 Each run writes its own directory. Random generators are local and seeded. The local web server stays off unless you explicitly enable it.''')
 code(r'''from pathlib import Path
 from datetime import date, timedelta
+from dataclasses import dataclass, astuple
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import csv, hashlib, io, json, math, platform, sys, threading, time, uuid
 import numpy as np
@@ -51,7 +55,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from IPython.display import display, SVG, HTML
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 RUN_DIR = Path.cwd()/"notebook_output"/"stochastic_opt"/("run_"+uuid.uuid4().hex[:8])
 RUN_DIR.mkdir(parents=True,exist_ok=False)
 def show_figure(figure,name):
@@ -110,7 +114,7 @@ For loss $L$, VaR is a quantile. CVaR averages exactly the worst $1-\alpha$ prob
 $$\operatorname{CVaR}_\alpha(L)=\eta+\frac{\mathbb E[(L-\eta)^+]}{1-\alpha},\quad\eta=\operatorname{VaR}_\alpha(L).$$
 
 Averaging every observation greater than or equal to VaR can produce the wrong answer when there are ties or non-integer tail counts. CVaR may be negative when even the bad outcomes are gains. Exponential loss certainty-equivalent is an alternative risk preference, with a risk-neutral limit as aversion approaches zero.''')
-defs('risk','var_cvar','loss_summary','exponential_certainty_equivalent','empirical_violation')
+defs('risk','weighted_quantile','loss_objective','var_cvar','loss_summary','exponential_certainty_equivalent','empirical_violation')
 code(r'''tail=var_cvar([0,10],alpha=.9,weights=[.95,.05])
 print("Weighted discrete example:",tail)
 assert tail["var"]==0 and np.isclose(tail["cvar"],5)
@@ -121,13 +125,41 @@ md(r'''## 7. A domain-independent decision engine
 Represent each candidate decision as one row of losses over the same scenarios. Expected loss, CVaR, exponential utility, scenario minimax and minimax regret are different objectives. An empirical chance constraint filters candidates before minimizing expected loss.
 
 A finite search gives an optimum **over the supplied candidates and scenarios**. Scenario minimax is not protection against every possible future. Empirical feasibility is not a population guarantee. Use independent evaluation to see how either claim transfers.''')
-defs('optimization','InfeasibleDecision','select_decision','simplex_grid')
+defs('scenario_program','DecisionError','InfeasibleDecision','UnboundedObjective','SolverFailure','check_lp')
+defs('optimization','select_decision','simplex_grid')
 defs('evaluation','evaluate_decision')
 code(r'''losses=np.array([[0,10],[4,4],[10,0]])
 for criterion in ["mean","cvar","worst","minimax_regret","utility","chance"]:
     selected=select_decision(losses,criterion,alpha=.8,risk_aversion=.1,threshold=3,epsilon=.5)
     print(criterion,"→ candidate",selected["index"],"objective",selected["objective"])
 # Exercise: change scenario probabilities. Which criterion intentionally ignores those probabilities?''')
+md(r'''### Continuous decisions and the cost of information
+
+A planner chooses one vector $x$ before observing demand. Scenario $s$ has cost
+$L_s(x)=\max_k(a_{sk}^T x+b_{sk})$. Introduce one cost variable $z_s$ and require it to
+exceed every affine piece. Minimizing a monotone function of these costs gives the same
+optimal value as using the maximum directly. This also works for CVaR, whose objective
+can be flat away from the tail. Recompute actual losses from $x$ after solving.
+
+For procurement, order $q$ units at 3 before demand arrives. After observing $d$, buy up to
+20 emergency units at 6, charge 12 per unmet unit and credit surplus at 1. The regular supplier caps advance orders at 140 units. The same $q$ applies in every outcome and
+must satisfy $0\le q\le140$. For $q>d$ the cost is $2q+d$. For $q\le d\le q+20$ it
+is $-3q+6d$. With unmet demand it is $-9q+12d-120$. At their boundaries the lines meet.
+
+Work out demand 40, 80 and 140 with masses .25, .50 and .25. Compare solving at mean
+demand, solving the distribution and learning demand before placing the order.''')
+defs('scenario_program','solve_scenario_lp')
+defs('applications/procurement','Procurement')
+code(r'''supplier=Procurement()
+demand=np.array([40.,80.,140.]); mass=np.array([.25,.5,.25])
+plan=supplier.solve(demand,mass)
+flows=supplier.recourse(plan['order'],demand)
+information=supplier.references(demand,mass)
+print("Order",plan['order'],"costs",flows['cost'],"LP residual",plan['diagnostics']['max_violation'])
+print(information)
+assert np.allclose(flows['cost'],[280,320,480]) and np.isclose(plan['objective'],350)
+assert information['vss']==26.25 and information['evpi']==95
+assert np.allclose(plan['order']+flows['expedited']+flows['unserved'],demand+flows['surplus'])''')
 md(r'''## 8. Portfolio optimization as an application
 The same loss convention becomes $L_s(w)=-r_s^Tw$ with $w\ge0$ and $\sum_i w_i=1$. For minimum CVaR, introduce an unrestricted quantile variable $\eta$ and nonnegative excess losses $u_s$:
 
@@ -136,7 +168,7 @@ $$\min\;\eta+\frac{1}{1-\alpha}\sum_s p_su_s,\qquad -r_s^Tw-\eta\le u_s.$$
 `eta` must be allowed below zero. Optional return and CVaR limits are checked again after solving. Scenario minimax is another LP. Minimum variance, mean–variance and expected log utility use convex numerical formulations. Maximum Sharpe and risk parity use multi-start numerical optimization and do not claim a global optimum. Chance-constrained portfolios use an explicitly finite simplex grid.
 
 All parameters refer to the scenario horizon. Transaction costs are evaluated in the backtest, not included in these allocation objectives.''')
-defs('optimization','portfolio_solution')
+defs('optimization','PositiveExcessZeroVariance','UndefinedRatio','_unit_scale','_return_constraints','_ratio_domain','portfolio_solution')
 code(r'''PORTFOLIO_METHODS=('equal_weight','min_variance','mean_variance','max_sharpe','expected_utility','min_cvar','mean_cvar','robust','chance','risk_parity')
 scenario_returns=np.array([[.10,-.10],[-.10,.10],[.05,.05]])
 allocation=portfolio_solution(scenario_returns,"min_cvar",alpha=.8)
@@ -257,6 +289,8 @@ code(r'''import importlib.util
 if importlib.util.find_spec("stochastic_opt"):
     from stochastic_opt.optimization import portfolio_solution as packaged_solve
     from stochastic_opt.backtesting import walk_forward as packaged_backtest
+    from stochastic_opt.applications.procurement import Procurement as PackagedProcurement
+    assert information == PackagedProcurement().references([40,80,140],[.25,.5,.25])
     assert np.allclose(packaged_solve(scenario_returns,"min_cvar",alpha=.8)["weights"],allocation["weights"])
     repeated=packaged_backtest(original,"min_cvar",lookback=63,rebalance_every=21,scenarios=70,seed=4)
     assert np.allclose(repeated["net_returns"],before["net_returns"])
@@ -267,7 +301,7 @@ print("Build complete: modeling → simulation → risk → decisions → valida
 md(r'''## Reference and scope notes
 The CVaR scenario formulation follows [Rockafellar and Uryasev's research](https://uryasev.github.io/publications/); linear programming uses [SciPy HiGHS](https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html). The implementation is original educational code.
 
-This is a finite-scenario, single-decision/rolling-decision laboratory. It does not implement general multistage scenario trees, distributionally robust ambiguity sets, continuous-time trading, queueing latency, derivative pricing or a proof of population chance feasibility. Covariance estimates, tail models, transaction costs and data provenance remain assumptions to investigate. The synthetic comparison is not an investment recommendation.''')
+The continuous solver covers polyhedral constraints and convex piecewise-affine scenario costs, including the worked two-stage recourse value function. It does not implement general multistage scenario trees, distributionally robust ambiguity sets, continuous-time trading, queueing latency, derivative pricing or a proof of population chance feasibility. Covariance estimates, tail models, transaction costs and data provenance remain assumptions to investigate. The synthetic comparison is not an investment recommendation.''')
 save(ROOT/'Build_Stochastic_Opt_Step_by_Step.ipynb',cells)
 print('Main notebook:',sum(c['cell_type']=='code' for c in cells),'code cells,',sum(c['cell_type']=='markdown' for c in cells),'explanations')
 
@@ -284,7 +318,7 @@ from stochastic_opt.distributions import sample_distribution
 from stochastic_opt.processes import brownian_paths,gbm_paths,ou_paths,euler_maruyama,calibrate_gbm
 from stochastic_opt.simulation import monte_carlo_mean,wilson_interval,block_bootstrap,return_scenarios,paired_difference
 from stochastic_opt.risk import var_cvar,loss_summary,exponential_certainty_equivalent
-from stochastic_opt.optimization import select_decision,portfolio_solution,simplex_grid,InfeasibleDecision,PORTFOLIO_METHODS
+from stochastic_opt.optimization import select_decision,portfolio_solution,simplex_grid,DecisionError,InfeasibleDecision,PORTFOLIO_METHODS
 from stochastic_opt.backtesting import walk_forward,rebalance_fraction
 from stochastic_opt.evaluation import performance,stress_portfolio
 from stochastic_opt.applications.finance import synthetic_history,finance_experiment
@@ -441,7 +475,7 @@ for method in PORTFOLIO_METHODS:
     try:
         result=portfolio_solution(r,method,loss_threshold=.1,epsilon=.2);solutions.append(result)
         print(method,np.round(result['weights'],3),result['status'])
-    except InfeasibleDecision as e:print(method,'INFEASIBLE',e)''',
+    except DecisionError as e:print(method,e.status,e)''',
 r'''for result in solutions:assert np.isclose(sum(result['weights']),1)
 print('Long-only fully-invested constraints verified.')''','Add a return target or CVaR ceiling, then test how explicit infeasibility is reported.'),
 ('portfolio_backtesting','Portfolio backtesting and comparison','Does a fitted allocation remain good on unseen returns?',
@@ -491,7 +525,7 @@ print('Held-out interval:',chance.get('event_interval'))
 assert case['test_size']==3000''','Change burst frequency and evaluate a policy fitted to the old distribution without refitting it.')
 ]
 assert len(LESSONS)==22
-index=['# Focused notebook curriculum','', 'Install the project with `python -m pip install -e ".[learn]"`. Each lesson can run independently; the master notebook contains the source definitions inline.','']
+index=['# Focused notebook curriculum','', 'For a first pass, work through **09 → 07 → 20 → 10 → 12 → 17 → 18**. This sequence takes one decision from expected cost to tail risk, recourse, sampling uncertainty, feasibility and portfolio accounting. Lessons 01–06 develop the probability and process background. The remaining lessons explore alternative models and objectives. Each exercise has an executable solution.', '', 'Install the project with `python -m pip install -e ".[learn]"`. Each lesson can run independently; the master notebook contains the source definitions inline.','']
 for i,(slug,title,question,concept,experiment,check,exercise) in enumerate(LESSONS,1):
     cells=[]
     md(f'# {i:02}. {title}\n\n**Question:** {question}\n\nThis lesson uses the tested package. Read the master build-along notebook to construct the implementation itself.')
@@ -500,8 +534,14 @@ for i,(slug,title,question,concept,experiment,check,exercise) in enumerate(LESSO
     code(experiment)
     md('## Check the contract\n\nUse a concrete invariant to distinguish a plausible output from a correct implementation.')
     code(check)
-    md('## Exercise\n\n'+exercise+'\n\nKeep a record of seeds, parameters, training/evaluation boundaries, and failures. Do not silently retune on the evaluation outcomes.')
+    for explanation, calculation in WORKSHOPS.get(i, []):
+        md(explanation)
+        code(calculation)
+    md('## Exercise\n\n'+exercise)
+    reasoning, solution=SOLUTIONS[i]
+    md('### Worked solution\n\n'+reasoning)
+    code(solution)
     filename=f'{i:02}_{slug}.ipynb';save(ROOT/'notebooks'/filename,cells)
     index.append(f'{i}. [{title}]({filename}) — {question}')
 (ROOT/'notebooks/README.md').write_text('\n'.join(index)+'\n')
-print('Created 22 focused lessons with three executable cells each.')
+print('Created 22 focused lessons with worked solutions.')

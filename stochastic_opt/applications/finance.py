@@ -7,7 +7,7 @@ import numpy as np
 from ..validation import returns_array, positive_int
 from ..processes import gbm_paths
 from ..simulation import return_scenarios
-from ..optimization import portfolio_solution, PORTFOLIO_METHODS, InfeasibleDecision
+from ..optimization import portfolio_solution, PORTFOLIO_METHODS, DecisionError
 from ..backtesting import walk_forward
 from ..evaluation import stress_portfolio
 
@@ -73,11 +73,13 @@ def finance_experiment(history=None,seed=7,lookback=126,rebalance_every=21,scena
         try:
             portfolio=portfolio_solution(snapshot,method,**parameters)
             portfolios.append(dict(portfolio,solver_status=portfolio['status'],status='selected'))
-        except InfeasibleDecision as exc:portfolios.append(dict(method=method,status='infeasible',reason=str(exc)))
+        except DecisionError as exc:
+            portfolios.append(dict(method=method,status=exc.status,reason=str(exc),diagnostics=exc.diagnostics))
         try:
             result=walk_forward(returns,method,lookback,rebalance_every,scenarios,seed,scenario_method,cost_rate,parameters=parameters,dates=history['dates'])
             backtests.append(dict(status='completed',**result))
-        except InfeasibleDecision as exc:backtests.append(dict(method=method,status='infeasible',reason=str(exc)))
+        except DecisionError as exc:
+            backtests.append(dict(method=method,status=exc.status,reason=str(exc),diagnostics=exc.diagnostics))
     n=returns.shape[1]
     shocks=np.vstack((np.full(n,-.12),np.linspace(-.25,.02,n),np.linspace(.02,-.15,n)))
     stress={row['method']:stress_portfolio(row['weights'],shocks,['Broad decline','First-asset shock','Last-asset shock']) for row in portfolios if 'weights' in row}

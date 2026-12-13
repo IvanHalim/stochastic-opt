@@ -1,0 +1,39 @@
+{
+  "profiles": {
+    "fast": {
+      "wall_seconds": 2.51,
+      "peak_process_rss_mib": 111.8,
+      "replication_rows": 480,
+      "status_counts": {
+        "constructed": 120,
+        "optimal": 360
+      },
+      "sha256": {
+        "replications.csv": "a62394a19240465ef519290da2513afc2088cecb2755db329f003e727da8631b",
+        "summary.json": "0e6814bd9d566f0a610310586979a27054fa1abc9b77b724c85c06139a2a52cb"
+      },
+      "byte_identical_independent_rerun": true
+    },
+    "long": {
+      "wall_seconds": 15.9,
+      "peak_process_rss_mib": 166.27,
+      "replication_rows": 1920,
+      "status_counts": {
+        "constructed": 480,
+        "infeasible": 2,
+        "optimal": 1438
+      },
+      "sha256": {
+        "replications.csv": "a3771d413dd9f7a5524f6675588f43ea96004e3a1931e598ba1165a365827d8a",
+        "summary.json": "6c4e985eac81a32b1a61cc294ca59ca4b024a815a10d49acce27c7b389dd8e86"
+      },
+      "byte_identical_independent_rerun": true
+    }
+  },
+  "native_math_threads": 1,
+  "platform": "macOS-13.4-arm64-arm-64bit",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "timing": "Includes module loads and file output. RSS via getrusage(RUSAGE_SELF), macOS bytes divided by 2**20."
+}

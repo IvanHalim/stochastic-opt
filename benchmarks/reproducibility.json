@@ -16,6 +16,9 @@
   ],
   "completed_backtests": 60,
   "infeasible_backtests": 0,
+  "termination_counts": {
+    "completed": 60
+  },
   "scenario_models": [
     "bootstrap",
     "gbm"
@@ -26,6 +29,6 @@
     19
   ],
   "exact_same_environment_reproduction": true,
-  "reproduced_finance_sha256": "9e70731dd78289fc7d8aba2d2900ba30fc1d627b06e8e02cbf6a4ef11ef45960",
+  "reproduced_finance_sha256": "91009e3629cf89a5039ced7d93f26cb861ffaaeb3191fc75683a077e0683a8fe",
   "caveat": "Synthetic scenarios and a static universe. Cross-version solver equality is not promised; compare within numerical tolerances."
 }

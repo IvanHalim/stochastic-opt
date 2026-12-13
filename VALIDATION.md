@@ -1,101 +1,141 @@
-# Validation record — stochastic-opt 0.1.0
+# Local validation record
 
-Validated on 1 December 2026. This document records executed checks, not planned checks.
+Runs on 5 December 2026 used macOS 13.4 arm64, CPython 3.12.16, NumPy 2.5.5 and SciPy 1.18.1. Test and notebook versions are recorded with the source hashes. [Test record](benchmarks/test_validation.json)
 
-## Results
+| Check | Observed outcome |
+| --- | --- |
+| Original checkout and installed 0.1.0 wheel | 61 tests passed in each environment |
+| Revised checkout and installed 0.2.0 wheel | 84 tests passed in each environment, zero failures, errors or skips |
+| Original curriculum | 24 real Jupyter kernel runs, covering the build-along twice and 22 lessons |
+| Revised curriculum | 24 real Jupyter kernel runs, 172 executed code cells including the standalone repeat, 13 SVG outputs |
+| Original and revised legacy benchmark | 60 completed backtests and nine operations cases in each run. Independent same-runtime finance and inventory reconstructions matched exactly |
+| Revised replicated SAA studies | Fast and longer profiles both executed twice. The replication CSV and summary JSON matched byte-for-byte within each profile |
+| Browser | Original and revised offline and loopback flows passed in local headless Chrome. Revised checks also displayed the positive-excess, zero-variance termination |
+| Installation | Built the sdist, built a wheel from it, installed into a fresh venv, checked import origin and packaged HTML, ran the installed CLI and verified dependencies |
+| Archive | Package builder verifies CRC and compares every archived member to its source bytes. The delivery was extracted for manifest, test and command checks |
 
-| Check | Actual result | Evidence |
-| --- | --- | --- |
-| Automated tests in the development runtime | 61 passed; 0 failures, errors, or skips | `benchmarks/test_validation.json` |
-| Built-wheel tests in a fresh virtual environment | 61 passed; 0 failures, errors, or skips | `benchmarks/package_validation.json` |
-| Dependency resolution | Fresh wheel installation succeeded; `pip check` found no broken requirements | `benchmarks/package_validation.json` |
-| Installed CLI and packaged HTML | Four-case demo generated outside the source directory; HTML template present in installed wheel | `benchmarks/package_validation.json` |
-| Main notebook, package available | All 34 code cells passed; three SVG charts produced | `benchmarks/notebook_validation.json` |
-| Main notebook, package import blocked | All 34 code cells passed in a separate working directory | `benchmarks/notebook_validation.json` |
-| Focused curriculum | All 22 notebooks passed, three code cells each | `benchmarks/notebook_validation.json` |
-| Notebook format and outputs | Valid nbformat v4; execution counts and outputs saved | Notebooks and execution record |
-| Finance benchmark | 60 completed backtests: ten methods × three seeds × two scenario models; zero infeasible cases in this particular sample | `benchmarks/reproducibility.json` |
-| Operations benchmark | Nine experiments: inventory, scheduling, and capacity for each of three seeds | `benchmarks/experiments/results.json` |
-| Independent reproduction | Reconstructed finance and inventory cases matched their complete JSON exactly in the same runtime | `benchmarks/reproducibility.json` |
-| Browser checks | Static and live app flows passed; zero JavaScript errors and zero external network requests | `benchmarks/browser_validation.json` |
+## Baseline
 
-## Notebook execution limitation
-
-Fresh Jupyter kernel execution was attempted through `nbclient`, but this environment rejected ZeroMQ socket operations: `Operation not permitted (src/ip_resolver.cpp:542)`, followed by kernel termination before `kernel_info` was returned.
-
-The successful notebook checks used **fresh IPython processes**, one per notebook execution, running every code cell sequentially and recording rich outputs. The main notebook was also executed with `stochastic_opt` imports explicitly blocked to verify that its inline implementation is sufficient. The 24 successful execution records consist of the main notebook twice plus 22 focused lessons: 134 code-cell executions, representing 100 distinct code cells.
-
-This validates the code and notebook data format, but **does not establish that Jupyter's kernel transport or the JupyterLab UI worked in this environment**. The normal validator remains included and defaults to fresh Jupyter kernels:
+`$ROOT` below is the revised checkout. `$PY` is its virtual-environment interpreter. The base interpreter was the available CPython 3.12.16 runtime. The following paths identify the isolated copies used during validation.
 
 ```bash
-python tools/validate_notebooks.py --write-outputs
+ROOT="$PWD"
+PY="$ROOT/.venv/bin/python"
+BASE=/private/tmp/stochopt-baseline
+git archive --format=tar --output=/private/tmp/stochopt-b123bc7.tar HEAD
+mkdir -p "$BASE"
+tar -xf /private/tmp/stochopt-b123bc7.tar -C "$BASE"
+cd "$BASE"
+"$PY" -m pytest -q
+"$PY" tools/run_benchmarks.py
+env MPLCONFIGDIR=/private/tmp/stochopt-mpl IPYTHONDIR=/private/tmp/stochopt-ipython JUPYTER_RUNTIME_DIR=/private/tmp/stochopt-jupyter "$PY" tools/validate_notebooks.py
+"$PY" tools/validate_browser.py --browser-config /private/tmp/stochopt-chrome.json
 ```
 
-The explicitly selected alternative used here was:
+The archived revision was `b123bc7`. The first restricted test invocation produced 52 passes and nine socket-bind setup errors. Rerunning with loopback access produced 61 passes. The browser configuration selected the existing Google Chrome executable. The kernel and HTTP checks ran locally. The original manifest matched the initial working files. Comparing it with the raw Git blobs also exposed a line-ending dependency. The two CSV digests match after restoring CRLF, and all other blobs match directly. The revised Git attributes specify line endings for portable manifests.
+
+The eight original CLI experiment/export command lines, their parameters and observed cases are retained in the baseline ledger. Each output bundle was parsed and checked for the expected applications, a populated CSV and embedded dashboard data. [Baseline CLI runs](benchmarks/baseline/cli.json) · [Independent comparison](benchmarks/baseline/validation.json)
+
+## Revised source and installation
+
+From the checkout, the final editable environment used the declared `learn,dev,browser` extras. The restricted initial dependency lookup could not resolve pytest. The install with package-index access succeeded. The final editable reinstall reused the local setuptools wheel and the already installed dependencies.
 
 ```bash
-python tools/validate_notebooks.py --engine ipython --write-outputs
+python -m venv .venv
+.venv/bin/python -m pip install -e ".[learn,dev,browser]"
+env PIP_NO_INDEX=1 PIP_FIND_LINKS=/private/tmp/llmt-core-wheels .venv/bin/python -m pip install -e ".[learn,dev,browser]"
+.venv/bin/python -m pip check
+.venv/bin/python tools/build_notebooks.py
+env MPLCONFIGDIR=/private/tmp/stochopt-mpl IPYTHONDIR=/private/tmp/stochopt-ipython JUPYTER_RUNTIME_DIR=/private/tmp/stochopt-jupyter .venv/bin/python tools/validate_notebooks.py --write-outputs
+.venv/bin/python -m pytest -q --junitxml=/private/tmp/stochopt-final-tests.xml
+.venv/bin/python tools/run_benchmarks.py
+.venv/bin/python tools/validate_browser.py --browser-config /private/tmp/stochopt-chrome.json
 ```
 
-## Mathematical and application checks
+The unrestricted development install also supplied local wheel directories via `--find-links`. On another machine, the ordinary pip install above resolves the same declared dependency ranges. The notebook validator cleared code outputs and execution counts before each kernel run. It ran the build-along once from the project and once from a temporary directory with package imports blocked. The revision also passed the README's executable Python example, bytecode compilation, JupyterLab version check and `git diff --check`. [Notebook records](benchmarks/notebook_validation.json) · [Browser checks](benchmarks/browser_validation.json)
 
-The tests include independently calculated answers and behavioral invariants:
-
-- Weighted and tied discrete CVaR, fractional tail mass, translation, negative loss, and stable exponential utility.
-- Analytic two-asset minimum-variance and CVaR allocations, risk-parity contributions, constraint feasibility, undefined zero-variance objectives, and explicit solver failure handling.
-- Brownian and GBM moments, exact OU limits, deterministic process limits, covariance validation, and singular covariance support.
-- Multivariate whole-row bootstrap behavior and multiplicative compounding of constant returns.
-- Cash-entry fees, complete-switch fees, the self-financing identity, and drifting buy-and-hold weights between rebalances.
-- Future-data perturbations under both bootstrap and GBM scenario models, preserving earlier allocations, training hashes, and realized results.
-- Strict chronological CSV and backtest dates; rejection of missing, nonfinite, and malformed data.
-- Newsvendor economics, parallel project paths and graph cycles, and server overflow costs.
-- Actual local API computation, input rejection, origin checks, missing routes, CLI output, and safe JSON/HTML boundaries.
-- Hash checks that the inline master notebook matches the package source used to generate it.
-
-Tests use numerical tolerances where appropriate. Statistical moment tests are seeded sanity checks; they do not prove a model describes real data.
-
-## Browser validation
-
-A real headless Chromium browser exercised both the saved HTML viewer and the local HTTP application. Checks covered all four cases, strategy selection, outcome/risk tabs, allocation and decision logs, JSON download, a newly computed experiment, invalid-input recovery, and mobile layout at 390 pixels. Desktop and mobile screenshots were also inspected. Source labels containing script-like text were rendered as text without execution.
-
-The browser used an environment-supplied Chromium executable and launch configuration. Users can reproduce with standard Playwright Chromium:
+Wheel validation used a separate venv without system site-packages. Paths to the local wheel directories below are environment-specific. The ordinary networked equivalent builds with `python -m build` and installs the resulting wheel and pytest with pip.
 
 ```bash
-python -m pip install -e ".[browser]"
-python -m playwright install chromium
-python tools/validate_browser.py
+env PIP_NO_INDEX=1 PIP_FIND_LINKS=/private/tmp/llmt-core-wheels "$PY" -m build --outdir /private/tmp/stochopt-build
+python -m venv /private/tmp/stochopt-release-env
+WHEELPY=/private/tmp/stochopt-release-env/bin/python
+cd /private/tmp
+"$WHEELPY" -m pip install --no-index --find-links /private/tmp/llmt-core-wheels --find-links /private/tmp/stochopt-test-wheels /private/tmp/stochopt-build/stochastic_opt-0.2.0-py3-none-any.whl pytest
+"$WHEELPY" -m pip check
+"$WHEELPY" -m pytest -q --import-mode=importlib "$ROOT/tests" --junitxml=/private/tmp/stochopt-wheel-tests.xml
+/private/tmp/stochopt-release-env/bin/stochastic-opt demo --seed 7 --scenarios 70 --out /private/tmp/stochopt-wheel-demo
+/private/tmp/stochopt-release-env/bin/stochastic-opt procurement --demand 40 80 140 --weights .25 .5 .25 --out /private/tmp/stochopt-wheel-procurement.json
 ```
 
-## Environments
+Both wheel commands ran outside the project. The installed import was inside the new environment's `site-packages`. The source-parity test reads notebook/source fixtures from the checkout, while the numerical and application imports come from the wheel. The original wheel validation used the same build/install procedure separately under `/private/tmp/stochopt-baseline-build` and `/private/tmp/stochopt-baseline-wheel-env`, with pytest pointed at the archived baseline tests. [Package record](benchmarks/package_validation.json)
 
-| Environment | Python | NumPy | SciPy | Use |
-| --- | --- | --- | --- | --- |
-| Development runtime, Linux | 3.12.14 | 2.3.5 | 1.17.0 | Tests, benchmarks, notebook code execution, browser checks |
-| Fresh virtual environment, Linux | 3.12.14 | 2.5.5 | 1.18.1 | Built-wheel installation, all 61 tests, installed CLI demo |
+## Experiments and commands
 
-Both test runs used pytest 9.2.0. The fresh environment was created without access to system site-packages. The wheel and its declared development dependencies were installed through pip. Tests ran outside the checkout using `--import-mode=importlib`; the imported package path was checked to be inside the virtual environment. The wheel includes the HTML template and entry point.
-
-Dependency ranges are declared in `pyproject.toml`. These two observed combinations are not a claim that every combination in those ranges was tested. Windows and Python 3.10 checks are configured in `.github/workflows/ci.yml`, along with standard Jupyter execution, but external CI was not run during this delivery.
-
-## Reproducing the experiments
+Both profiles used `OPENBLAS_NUM_THREADS=1`, `VECLIB_MAXIMUM_THREADS=1` and `OMP_NUM_THREADS=1` for the measured and repeat runs. The measurement wrapper invoked the module entry point in-process, measured elapsed time with `perf_counter` and read macOS peak RSS with `getrusage(RUSAGE_SELF)`. An earlier `/usr/bin/time -l` attempt wrote the study outputs but could not read a protected system counter. The recorded measurements below come from the successful runs.
 
 ```bash
-python -m pip install -e ".[learn,dev]"
-python -m pytest -q
-python tools/validate_notebooks.py --write-outputs
-python tools/run_benchmarks.py
+cd "$ROOT"
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+python -m stochastic_opt study --config configs/fast.json --out benchmarks/procurement/fast
+python -m stochastic_opt study --config configs/long.json --out benchmarks/procurement/long
+python -m stochastic_opt study --config configs/fast.json --out outputs/check-fast
+python -m stochastic_opt study --config configs/long.json --out outputs/check-long
+cmp benchmarks/procurement/fast/replications.csv outputs/check-fast/replications.csv
+cmp benchmarks/procurement/fast/summary.json outputs/check-fast/summary.json
+cmp benchmarks/procurement/long/replications.csv outputs/check-long/replications.csv
+cmp benchmarks/procurement/long/summary.json outputs/check-long/summary.json
 ```
 
-The benchmark script uses seeds 7, 11, and 19. Finance uses 252 synthetic observations, an 84-observation rolling window, a 21-observation rebalance interval, 150 scenarios per fit, and both bootstrap and GBM models. Operations use 300 training and 2,000 independent test scenarios per case. The finance and inventory reconstruction assertions compare settings, decisions, outcomes, and hashes rather than only a rounded performance statistic.
+The revised CLI ledger includes the complete demo, bootstrap and GBM all-method runs, synthetic CSV import, all three original operations commands, dashboard re-export and the weighted procurement example. Two additional `serve --port 0` checks fetched both the health endpoint and HTML before terminating the server, once with generated data and once with `--results outputs/finance/results.json`. [CLI ledger](benchmarks/cli_validation.json) · [Study measurements and digests](benchmarks/study_validation.json) · [Legacy experiment reconstruction](benchmarks/reproducibility.json)
 
-Canonical SHA-256 for the independently reproduced seed-7 bootstrap finance case:
+The external CI matrix for Linux, Windows and other Python versions remains unexecuted in this delivery. Browser checks used the installed local Chromium-family browser. CPU times, data hashes and floating-point solver paths can vary with library versions and architecture.
 
-`9e70731dd78289fc7d8aba2d2900ba30fc1d627b06e8e02cbf6a4ef11ef45960`
+## Independent finite Sharpe comparison
 
-This digest is specific to the recorded numerical runtime. New dependency versions can produce small solver differences; compare numerical results with appropriate tolerances rather than demanding cross-version byte equality. The benchmark itself checks same-runtime repeatability on each run.
+This additional check solved 64 positive-mass, nonuniform, two-asset problems and compared each result with a fine independent grid. The largest grid advantage was 4.44e−16 in the recorded runtime.
 
-## Boundaries of the evidence
+```bash
+python - <<'PY'
+import numpy as np
+from stochastic_opt.optimization import portfolio_solution
 
-The default experiments use synthetic data and a static asset universe. They establish software behavior under explicit assumptions, not investment performance, production readiness, or population chance feasibility. Numerical convergence is not a global optimality certificate for Sharpe optimization or risk parity. Scenario minimax only covers the supplied scenarios. The chance portfolio is a finite-grid optimum. Operations intervals condition on the simulation model.
+largest = 0.0
+for seed in range(64):
+    rng = np.random.default_rng(seed)
+    returns = rng.uniform(-.06, .08, (7, 2))
+    p = rng.dirichlet(np.ones(7))
+    cap = .65
+    first = np.linspace(1-cap, cap, 10001)
+    payoffs = returns @ np.stack([first, 1-first])
+    means = p @ payoffs
+    ratios = (means-.005) / np.sqrt(p @ ((payoffs-means)**2))
+    fit = portfolio_solution(returns, 'max_sharpe', weights=p, cap=cap, risk_free=.005)
+    largest = max(largest, float(ratios.max()-fit['sharpe_ratio']))
+print(largest)
+assert largest < 1e-8
+PY
+```
 
-The implementation includes the requested application, notebook curriculum, tests, exports, and reproducibility tools. The remaining environmental validation boundary is a real Jupyter kernel run and the external operating-system/Python CI matrix; neither is represented as already passed.
+## Verify the distributed ZIP
+
+These checks were performed from an extracted copy. The ZIP has one top-level project directory, 88 manifest entries and the manifest itself. The notebook schema/execution scan found 23 distinct notebooks with sequential execution counts and zero stored errors. Local Markdown links resolved in the extracted tree.
+
+```bash
+cd "$ROOT"
+python tools/package_project.py
+python -m zipfile -e dist/stochastic-opt-lab.zip /private/tmp/stochopt-delivery
+cd /private/tmp/stochopt-delivery/stochastic-opt
+shasum -a 256 -c SHA256SUMS
+"$WHEELPY" -m pytest -q --junitxml=/private/tmp/stochopt-zip-tests.xml
+env OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1 "$WHEELPY" -m stochastic_opt study --config configs/fast.json --out outputs/study-fast
+cmp outputs/study-fast/summary.json benchmarks/procurement/fast/summary.json
+cmp outputs/study-fast/replications.csv benchmarks/procurement/fast/replications.csv
+"$WHEELPY" tools/run_benchmarks.py --out outputs/benchmark-repeat
+cmp outputs/benchmark-repeat/benchmarks/reproducibility.json benchmarks/reproducibility.json
+cmp outputs/benchmark-repeat/benchmarks/portfolio_pairs.csv benchmarks/portfolio_pairs.csv
+"$WHEELPY" tools/package_project.py --out /private/tmp/stochopt-repacked.zip
+cmp /private/tmp/stochopt-repacked.zip "$ROOT/dist/stochastic-opt-lab.zip"
+```
+
+The extracted suite passed all 84 tests. Both study files, both benchmark comparisons and the repacked archive matched. The packaging allowlist includes source, notebooks, tests, selected configuration and compact evidence. Local environments, repository metadata, caches and raw duplicate dashboard bundles fall outside that list.

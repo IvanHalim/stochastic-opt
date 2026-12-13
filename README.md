@@ -1,219 +1,121 @@
-# stochastic-opt
+# Stochastic optimization laboratory
 
-**Model uncertainty, simulate outcomes, measure risk, choose decisions, and test them on unseen outcomes.**
+Choose a decision before an uncertain outcome, price what happens afterwards, and test the decision on new outcomes. This Python lab uses the same weighted loss functions and continuous solver for two-stage procurement and portfolio allocation. Inventory, project scheduling and server capacity show when finite actions are a natural model.
 
-A Python learning project for stochastic optimization, with finance as the main case study and a reusable decision engine for inventory, project duration, and server capacity. It includes a local interactive application, an offline results viewer, and a notebook that builds the implementation step by step.
+## Run a worked problem
 
-The default data is explicitly **synthetic**. The finance case also accepts a CSV of historical daily simple returns. No credentials, paid services, downloaded market data, or external browser assets are needed to run the examples.
-
-## Start here
-
-1. Open `Stochastic_Opt_Demo.html` in a browser to explore saved results immediately.
-2. Read and run `Build_Stochastic_Opt_Step_by_Step.ipynb`. It contains explanations, actual implementation code, experiments, checks, charts, and the application template inline. It works without importing this package.
-3. Use the [22 focused lessons](notebooks/README.md) to investigate each topic independently. These lessons import the package.
-4. Modify a model or objective, reproduce the experiments, and compare on held-out outcomes.
-
-## Install and run
-
-Use Python 3.10 or newer. From the extracted `stochastic-opt` directory:
+Use Python 3.10 or newer. The runtime dependencies are NumPy and SciPy. The learning and development extras add Jupyter, Matplotlib and the test tools.
 
 ```bash
 python -m venv .venv
-```
-
-Activate the environment on macOS/Linux:
-
-```bash
 source .venv/bin/activate
-```
-
-Or in Windows PowerShell:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-If activation is restricted, use `.venv\Scripts\python.exe` in place of `python` in the commands below. On macOS/Linux, the equivalent is `.venv/bin/python`.
-
-```bash
 python -m pip install -e ".[learn,dev]"
-python -m stochastic_opt serve
+python -m stochastic_opt procurement --demand 40 80 140 --weights .25 .50 .25 --out outputs/procurement.json
 ```
 
-Open <http://127.0.0.1:8768>. The server initially generates four small examples and then prints the address. Stop it with Ctrl+C. It binds only to the local machine and is intended for local learning, not public deployment. Use `--port 8769` if the default port is occupied.
+On Windows, activate with `.venv\Scripts\Activate.ps1` in PowerShell, or run `.venv\Scripts\python.exe` directly. For the CLI alone, install with `python -m pip install -e .`.
 
-To open the notebooks:
+In this example regular supply costs 3 per unit and the advance order is capped at 140. After observing demand, the planner can expedite up to 20 units at 6, pay 12 per unserved unit and recover 1 per surplus unit. Demand of 40, 80 and 140 has probability .25, .50 and .25.
 
-```bash
-python -m jupyterlab
-```
+| Information at the time of ordering | Order | Expected cost on the three scenarios |
+| --- | ---: | ---: |
+| Replace demand by its mean, then freeze the order | 85 | 376.25 |
+| Optimize one order against the distribution | 120 | 350.00 |
+| Know realized demand before ordering | 40, 80 or 140 | 255.00 |
 
-Select the main notebook and **Restart Kernel and Run All**. Its local server is off by default, so execution does not block. Outputs are saved in a new `notebook_output/stochastic_opt/run_*` directory on every run.
+The last row prices perfect information. Only the first two policies are deployable. At the stochastic order the realized costs are 280, 320 and 480. Their weighted sum explains the value 350 without relying on the solver. The JSON includes the recourse quantities, solver termination and feasibility residual. [Worked procurement lesson](notebooks/20_inventory.ipynb)
 
-For just the standalone main notebook, install `numpy scipy matplotlib jupyterlab nbformat`; no project checkout is required. For only the CLI and local app, `python -m pip install -e .` installs the two runtime dependencies: NumPy and SciPy.
+## Learn the methods
 
-## What is implemented
+Open the notebooks with `python -m jupyterlab`. A short path through the curriculum is:
 
-| Area | Implementations |
-| --- | --- |
-| Stochastic modeling | Normal, lognormal, Poisson and Student-t sampling; Brownian motion; correlated GBM; exact Ornstein–Uhlenbeck transitions; scalar Euler–Maruyama |
-| Simulation | Seeded Monte Carlo; mean confidence intervals; correlated return scenarios; whole-row moving-block bootstrap; paired comparisons |
-| Risk analysis | Weighted mean and variance; discrete VaR and CVaR; loss exceedance probabilities; exponential loss certainty-equivalent; drawdown; hypothetical stress shocks |
-| Decision theory | Expected loss, CVaR, mean–CVaR, scenario minimax, minimax regret, utility and empirical chance constraints |
-| Optimization | Finite-action search; CVaR and scenario minimax linear programs; numerical portfolio optimization; finite-grid chance-constrained portfolios |
-| Validation | Independent simulation holdouts; chronological walk-forward backtests; self-financing transaction costs; future-data perturbation checks; multi-seed/model comparisons |
+1. Compute expected loss with one decision across scenarios. [Decision theory](notebooks/09_decision_theory.ipynb)
+2. Derive a discrete tail average and inspect the threshold objective. [VaR and CVaR](notebooks/07_risk_measures.ipynb)
+3. Derive procurement recourse, then compare training cost, holdout cost and order variability. [Procurement](notebooks/20_inventory.ipynb) · [Sample-average approximation](notebooks/10_stochastic_programming.ipynb)
+4. Translate service levels into constraints and inspect feasible and infeasible solves. [Chance constraints](notebooks/12_chance_constraints.ipynb)
+5. Apply the same risk conventions to a capped portfolio and audit the realized wealth ledger. [Portfolio optimization](notebooks/17_portfolio_optimization.ipynb) · [Backtesting](notebooks/18_portfolio_backtesting.ipynb)
 
-| Case study | Decision | Uncertainty | Evaluation |
-| --- | --- | --- | --- |
-| Finance | Long-only, fully invested portfolio weights | Bootstrapped or calibrated GBM returns | Past-only rolling fits, realized net wealth, drawdown, daily tail loss, trading fees |
-| Inventory | Order quantity before demand is observed | Lognormal demand | Profit/cost, tail loss, stockout probability and interval |
-| Project scheduling | Which tasks to accelerate | Lognormal durations on a dependency DAG | Upfront and lateness cost, completion after deadline |
-| Server capacity | Number of servers for a planning interval | Bursty load | Capacity and overflow cost, overload probability and interval |
+All 22 focused notebooks include exercises with executable solutions. The standalone build-along embeds the implementations and checks its answers against the installed package when available. It creates a fresh directory under `notebook_output/` per run. The offline HTML viewer explores saved results without installing Python. [Curriculum](notebooks/README.md) · [Standalone build-along](Build_Stochastic_Opt_Step_by_Step.ipynb) · [Offline viewer](Stochastic_Opt_Demo.html)
 
-Operations examples select actions using training scenarios and evaluate on an independent test sample. All policies share the same test sample for fair paired comparisons. The chance policy limits the relevant training event rate to 10% while minimizing expected cost. Held-out Wilson intervals show sampling uncertainty; they are not a guarantee under a different demand model.
+## Use the shared solver
 
-## Portfolio methods and what their answers mean
+For finite actions, `select_decision` accepts an action-by-scenario loss matrix. It supports mean loss, CVaR, additive mean–CVaR, worst loss, minimax regret, exponential certainty equivalent and empirical chance constraints. A separate event matrix lets the planner minimize cost while bounding a stockout or overload frequency.
 
-All portfolio weights are nonnegative, sum to one, and obey the supplied weight cap. Scenario returns and parameters such as the return target, loss threshold, and risk-free return must use the **same horizon**.
-
-| Method | Objective | Scope of solution |
-| --- | --- | --- |
-| `equal_weight` | Equal allocation | Baseline; constraints are still checked |
-| `min_variance` | Minimum scenario variance | Numerical convex optimization |
-| `mean_variance` | Risk aversion × variance − expected return | Numerical convex optimization |
-| `max_sharpe` | Maximum scenario excess return / standard deviation | Multiple numerical starts; no global optimality claim |
-| `expected_utility` | Maximum expected log wealth | Numerical convex optimization; fixed log utility |
-| `min_cvar` | Minimum CVaR loss | Finite-scenario linear program |
-| `mean_cvar` | Mean loss + risk aversion × CVaR loss | Finite-scenario linear program |
-| `robust` | Minimum worst supplied scenario loss | Finite-scenario linear program |
-| `chance` | Minimum mean loss, subject to an empirical loss-probability limit | Best feasible point on an explicit simplex grid |
-| `risk_parity` | Equal normalized contributions to variance | Multiple numerical starts; inspect the reported residual |
-
-Use `portfolio_solution` to set caps, minimum expected return, CVaR ceilings, risk preference, or the chance-grid resolution. CVaR ceilings are supported by the two CVaR methods. Expected log utility and risk parity do not use the `risk_aversion` argument. Numerical objectives may be rescaled internally; use the reported risk and return metrics to compare methods. Solver status and optimality scope are exported with each decision.
-
-Infeasible or undefined strategies are reported explicitly. There is no silent equal-weight fallback. Risk parity requires positive individual scenario variances; undefined zero-variance Sharpe/risk ratios are rejected. Equal risk contributions can be unattainable under caps or other constraints, so convergence alone does not imply a zero parity residual.
-
-## Reuse the generic decision engine
-
-Each row is a candidate action; each column is the loss under the same scenario. Larger loss means worse, and negative loss means a gain.
+For continuous decisions, supply one vector of lower and upper bounds and optional linear inequalities and equalities. Scenario loss is the maximum of affine pieces. Use a slope matrix of shape `(scenarios, decisions)` for affine losses, or `(scenarios, pieces, decisions)` for convex piecewise-affine losses. Intercepts have the corresponding scenario and piece axes. Reuse this interface for procurement's three cost regimes or for portfolio loss with slopes equal to minus the scenario returns.
 
 ```python
-import numpy as np
-from stochastic_opt.optimization import select_decision
-from stochastic_opt.evaluation import evaluate_decision
+from stochastic_opt.scenario_program import solve_scenario_lp
 
-training_losses = np.array([[0, 0, 12], [4, 4, 4]])
-choice = select_decision(training_losses, criterion="cvar", alpha=0.8)
-assert choice["index"] == 1
-
-# Generate these independently of the training sample in a real experiment.
-held_out_losses = np.array([[0, 9, 0, 15], [4, 4, 4, 4]])
-evaluation = evaluate_decision(held_out_losses[choice["index"]], threshold=5)
-print(evaluation)
+# Two deliveries share a unit of capacity. Their costs vary by scenario.
+fit = solve_scenario_lp(
+    [[-1, 0], [0, -2]], [-2, -1],
+    bounds=[(0, 1), (0, 1)], A_eq=[[1, 1]], b_eq=[1],
+    weights=[.7, .3], criterion="cvar", alpha=.8,
+)
+assert fit["status"] == "optimal" and fit["feasible"]
+assert abs(fit["decision"][0] - 1/3) < 1e-7
+assert abs(fit["objective"] + 7/3) < 1e-7
 ```
 
-To add another domain, implement the function that maps candidate actions and uncertain scenarios to a loss matrix. Use independent evaluation scenarios and state what event a chance constraint actually limits.
+- Larger loss is worse. Negative costs and negative risk thresholds are permitted. Probabilities are nonnegative and sum to one. Zero-mass scenarios are excluded from the risk support.
+- `alpha` is the confidence level. At .95, CVaR averages the worst .05 probability mass, using part of a boundary atom when necessary. The LP minimizes an unrestricted threshold plus weighted excess losses divided by `1-alpha`. The mean–CVaR criterion is **mean + risk_aversion × CVaR**. [Rockafellar and Uryasev, general loss distributions](https://sites.math.washington.edu/~rtr/papers/rtr187-CVaR2.pdf)
+- The continuous solver supports mean, CVaR, mean–CVaR, worst loss and an optional CVaR ceiling. Every reported objective is recalculated from scenario losses. Diagnostics include the HiGHS status, iterations, maximum primal violation and difference from the LP objective. HiGHS uses a feasibility tolerance of `1e-8`. The independent acceptance bound is `1e-7` for constraints and `1e-7 × (1 + |objective|)` for the objective comparison. [Solver](stochastic_opt/scenario_program.py) · [HiGHS termination codes](https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html)
+- Failed solves raise a `DecisionError` with a specific status and diagnostics. Proven infeasibility, an unbounded LP, and an unsuccessful numerical solve have separate outcomes. The finance experiment retains the status for each affected strategy.
 
-## CLI examples
-
-```bash
-python -m stochastic_opt demo --seed 7 --scenarios 300 --out outputs/demo
-python -m stochastic_opt finance --methods all --model bootstrap --seed 7 --out outputs/finance
-python -m stochastic_opt finance --methods all --model gbm --cost-bps 10 --out outputs/gbm
-python -m stochastic_opt operations inventory --train 300 --test 2000 --out outputs/inventory
-python -m stochastic_opt operations scheduling --out outputs/scheduling
-python -m stochastic_opt operations capacity --out outputs/capacity
-python -m stochastic_opt serve --results outputs/finance/results.json
-python -m stochastic_opt report outputs/finance/results.json --out outputs/finance.html
-```
-
-Experiments export `results.json`, `summary.csv`, and a self-contained `dashboard.html`. The dashboard supports case and strategy selection, comparison tables, charts, allocation details, hypothetical shocks, decision logs, and JSON download. The offline version explores existing results. The local app also computes new synthetic examples. New browser experiments are retained in the page until reload; download JSON to retain them.
-
-The default local finance experiment uses four representative methods to keep iteration fast. Use `finance --methods all`, then `serve --results ...`, to inspect all ten. The included `Stochastic_Opt_Demo.html` already contains all ten methods and the three operations cases.
-
-### Historical returns
-
-Provide daily **simple returns**, not prices, log returns, or percentages expressed as whole numbers:
-
-```csv
-date,asset_a,asset_b
-2024-01-02,0.010,-0.002
-2024-01-03,-0.005,0.003
-2024-01-04,0.001,0.000
-```
-
-The full file needs more observations than the lookback. Headers must be unique, dates must be strictly increasing `YYYY-MM-DD`, every value must be finite, and returns must exceed −1. Missing data is rejected. The included CSV is synthetic and is only a format example:
-
-```bash
-python -m stochastic_opt finance --csv examples/synthetic_returns.csv --lookback 84 --methods all --out outputs/csv_example
-```
-
-For historical analysis, replace the CSV with your prepared data and record its provenance. The system does not reconstruct delisted assets, corporate actions, exchange calendars, or point-in-time universe membership. Annualized metrics use 252 observations per year; irregularly sampled rows do not automatically become trading days.
-
-## Mathematical and accounting contracts
-
-- **CVaR:** the tail contains exactly `1 - alpha` probability mass, including fractional mass at a discrete quantile boundary. The LP quantile variable is unrestricted, including negative values. Zero-probability scenarios do not affect scenario minimax or regret.
-- **Processes:** GBM and OU use exact model transitions at the observation grid. Euler–Maruyama is an approximation. Covariance validation permits positive semidefinite, including singular, matrices.
-- **Bootstrap:** assets are sampled together in contiguous, noncircular blocks. Simple returns compound multiplicatively. Block boundaries and finite history limit the temporal dependence preserved.
-- **Backtests:** at index `t`, calibration uses only `[t-lookback:t]`. Trading occurs before return `t`. Portfolio weights drift between rebalances. The scenario horizon stays equal to the rebalance frequency even when the final test segment is shorter.
-- **Fees:** with pre-trade asset weights `a`, target weights `w`, fee rate `c`, and post-fee wealth fraction `v`, solve `v + c * sum(abs(v*w - a)) = 1`. The initial purchase is charged. A full switch charges sale and purchase. Reported total fees are measured relative to initial wealth.
-- **Metrics:** equity includes pre-trade initial wealth. Volatility uses the sample standard deviation; zero-volatility Sharpe is undefined and reported as null. Daily historical CVaR is descriptive and differs from the optimization horizon's scenario CVaR.
-- **Evaluation:** Monte Carlo intervals assume independent scenarios. They do not measure model uncertainty. Stress shocks have no probabilities assigned and are evaluated on the initial training-window allocation.
-
-## Validation and reproduction
-
-The delivered release passed **61 automated tests**, 60 synthetic portfolio backtests across three seeds and two scenario models, nine operations experiments, and static/live browser checks. The main notebook passed both with the package present and with its import blocked; all 22 focused lessons also passed.
-
-**Notebook execution caveat:** this build environment blocked Jupyter's ZeroMQ kernel startup. Every code cell was instead executed in fresh IPython processes, with saved outputs and notebook schema validation. Actual Jupyter transport was not validated here. The standard fresh-kernel validator is included and is the default command below. See [VALIDATION.md](VALIDATION.md) for actual evidence and boundaries.
+## Out-of-sample experiments
 
 ```bash
 python -m pytest -q
+python -m stochastic_opt study --config configs/fast.json --out outputs/study-fast
+python -m stochastic_opt study --config configs/long.json --out outputs/study-long
+```
+
+| Profile | Independent replications | Training scenarios per fit | Holdout per law and replication | Observed time / peak process memory |
+| --- | ---: | --- | ---: | ---: |
+| Fast validation | 10 | 24, 96, 256 | 3,000 | 2.5 s / 112 MiB |
+| Longer experiment | 30 | 32, 128, 512, 1,024 | 12,000 | 15.9 s / 166 MiB |
+
+These measurements used an Apple-silicon CPU with native math thread limits set to one. Allow one CPU core, 256 MiB for either study process and about 1 MiB of result files per profile. The full learning environment occupied 644 MiB here. Budget 1 GiB of free disk for the environment and examples. Jupyter kernels, optional browser checks and installation have additional memory requirements.
+
+Each study crosses smooth and bursty demand laws with equal population means. Within a replication, larger training samples extend the smaller ones. All policies face the same independent holdout for a given evaluation law. The CSV retains individual fits, orders, training and evaluation objectives, cost, CVaR, service failure, demand quantile error, paired differences and any failed fits. The JSON summarizes across independent replications, with approximate 95% t intervals and the standard deviation of orders. Physical balance is checked separately from service reliability.
+
+With 1,024 smooth training scenarios, all 30 fitted service policies missed the 10% target on bursty holdouts. Their average failure rate was 15.73%. The smooth model reproduced mean demand closely while underestimating its 95th percentile by 28.64 units. [Replications and summaries](benchmarks/procurement) · [Experimental interpretation and limitations](IMPROVEMENT_REPORT.md)
+
+## Portfolio application
+
+All methods use long-only, fully invested weights and a common per-asset cap. Return targets, risk-free return and loss limits use the scenario horizon. Methods include equal weight, minimum variance, mean–variance, maximum Sharpe, expected log utility, minimum CVaR, mean–CVaR, scenario minimax, finite-grid chance constraints and risk parity.
+
+The Sharpe check searches for **a feasible portfolio** with constant payoffs over positive-mass scenarios. It includes the budget, cap and minimum-return constraint. A positive-excess witness raises `PositiveExcessZeroVariance` and carries the weights. If every feasible portfolio has zero variance and the best such payoff has nonpositive excess, the ratio raises `UndefinedRatio`. Otherwise the solver searches the positive-variance domain and reports a finite ratio on convergence. Multistart Sharpe and risk parity have local numerical optimality scope. A risk-parity residual measures how closely equal contributions were achieved.
+
+Calibration uses exactly `[t-lookback:t]`. Trade before return `t`, then let holdings drift. Every method, including equal weight, pays the first purchase fee and later fees on both buys and sells. If pretrade asset weights are $a$, target weights $w$, fee rate $c$ and post-fee wealth fraction $v$, the self-financing equation is $v+c\sum_i|vw_i-a_i|=1$. Turnover sums traded notional divided by wealth just before each trade. Total fees are expressed in initial-wealth units. Daily performance includes the shorter final holding period. Forecast diagnostics compare gross losses only across complete rebalance horizons.
+
+The benchmark fixes the methods, windows, fees, estimation rules and risk preferences before generating each path. Bootstrap fits draw contiguous, noncircular blocks of whole return rows. GBM fits estimate log drift and shrink covariance on the rolling window. Examine the fitted risk, later realized losses, and net wealth separately. The included histories are synthetic, with an inserted shock and an illustrative weekday calendar. Historical CSV analysis requires point-in-time universe membership and properly adjusted simple returns from the user.
+
+```bash
+python -m stochastic_opt finance --methods all --model bootstrap --seed 7 --out outputs/finance
+python -m stochastic_opt finance --methods all --model gbm --cost-bps 10 --out outputs/gbm
+python -m stochastic_opt finance --csv examples/synthetic_returns.csv --lookback 84 --methods all --out outputs/csv_example
+```
+
+CSV columns are `date,asset_a,asset_b,...` with strictly increasing ISO dates, unique headers and finite decimal simple returns greater than −1. Annualization uses 252 observations per year. The example CSV is synthetic.
+
+## Other experiments and validation
+
+```bash
+python -m stochastic_opt demo --seed 7 --scenarios 300 --out outputs/demo
+python -m stochastic_opt operations inventory --train 300 --test 2000 --out outputs/inventory
+python -m stochastic_opt operations scheduling --out outputs/scheduling
+python -m stochastic_opt operations capacity --out outputs/capacity
+python -m stochastic_opt report outputs/finance/results.json --out outputs/finance.html
+python -m stochastic_opt serve --results outputs/finance/results.json
+```
+
+The local app listens on loopback, normally at port 8768. Stop it with Ctrl+C. The demo and application commands write detailed JSON, a CSV summary and a self-contained dashboard. The procurement study writes a replication CSV and summary JSON. The scheduling case models precedence and acceleration. The server case models capacity and overflow per interval. Both use independent training and evaluation scenarios.
+
+```bash
 python tools/validate_notebooks.py --write-outputs
 python tools/run_benchmarks.py
+python tools/package_project.py
 ```
 
-The explicit alternative for an environment that cannot start kernels is:
-
-```bash
-python tools/validate_notebooks.py --engine ipython --write-outputs
-```
-
-Browser validation is optional:
-
-```bash
-python -m pip install -e ".[browser]"
-python -m playwright install chromium
-python tools/validate_browser.py
-```
-
-When package source changes, regenerate notebooks with `python tools/build_notebooks.py` and execute them again. A source-hash test detects stale inline implementations. The generator is the source of notebook text and experiments; edit it to make durable curriculum changes. Regeneration clears saved execution outputs.
-
-`benchmarks/experiments/results.json` preserves all experiments, settings, solver outcomes, and training hashes; `summary.csv` contains comparable metrics. The benchmark script independently reconstructs a finance case and an inventory case and asserts exact JSON equality in the same environment. Cross-version floating-point/solver equality is not promised. Recorded validation is from Linux and Python 3.12; the included CI configuration additionally targets Windows and Python 3.10, but those CI runs have not been performed as part of this delivery.
-
-## Project layout
-
-| Path | Purpose |
-| --- | --- |
-| `stochastic_opt/` | Modeling, simulation, risk, decisions, evaluation, and backtesting |
-| `stochastic_opt/applications/` | Finance and operations case studies |
-| `stochastic_opt/web/index.html` | Shared local/offline dashboard template |
-| `Build_Stochastic_Opt_Step_by_Step.ipynb` | Standalone build-along, with 34 code cells |
-| `notebooks/` | 22 focused experiments, explanations, checks, and exercises |
-| `tests/` | Mathematical, chronological, application, report, and API checks |
-| `tools/` | Notebook generation/execution, benchmarks, and browser validation |
-| `benchmarks/` | Actual execution and reproducibility evidence |
-| `examples/synthetic_returns.csv` | Explicitly synthetic sample input |
-
-## Scope and extensions
-
-This version implements finite-scenario single-stage decisions and rolling reoptimization. It does not implement general multistage recourse trees, distributionally robust ambiguity sets, reinforcement learning, continuous-time trading, derivative pricing, or a proof of population chance feasibility. The scheduling example has precedence constraints but no shared-resource constraints; the capacity example is not a queueing latency model. Finance excludes taxes, slippage, market impact, shorting, leverage, and transaction-cost-aware allocation objectives.
-
-Useful extensions include correlated operational shocks, nested validation for model selection, importance sampling, queueing simulation, resource-constrained scheduling, and explicit two-stage recourse. Keep those separate from claims already supported by this release.
-
-## References
-
-- Rockafellar and Uryasev, *Optimization of Conditional Value-at-Risk*, Journal of Risk 2(3), 2000: [DOI](https://doi.org/10.21314/JOR.2000.038); [author publications](https://uryasev.github.io/publications/).
-- [SciPy HiGHS linear programming documentation](https://docs.scipy.org/doc/scipy/reference/optimize.linprog-highs.html).
-- [NumPy random Generator documentation](https://numpy.org/doc/stable/reference/random/generator.html).
-
-MIT licensed. The code is an educational implementation; synthetic comparisons demonstrate behavior under assumptions, not verified investment performance.
+The notebook validator starts a fresh Jupyter kernel per run and also runs the master with package imports blocked. To edit the curriculum, change the notebook generator or worked lessons, run `python tools/build_notebooks.py`, then execute the notebooks again. The legacy benchmark rebuilds its full JSON, HTML and synthetic CSV. Pass `--out outputs/benchmark-repeat` to write a separate copy. The ZIP contains the standalone demo, executed notebooks, compact evidence for both study profiles and a SHA-256 manifest. [Validation commands](VALIDATION.md) · [Improvement report](IMPROVEMENT_REPORT.md) · [MIT license](LICENSE)
