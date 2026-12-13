@@ -150,8 +150,11 @@ def test_confidence_intervals_and_standard_error():
 
 def test_degenerate_risk_objectives_and_parameter_typos():
     from stochastic_opt.distributions import sample_distribution
-    for method in ['max_sharpe','risk_parity']:
-        with pytest.raises(InfeasibleDecision):portfolio_solution(np.full((5,2),.01),method)
+    from stochastic_opt.optimization import PositiveExcessZeroVariance, UndefinedRatio
+    with pytest.raises(PositiveExcessZeroVariance):
+        portfolio_solution(np.full((5,2),.01),'max_sharpe')
+    with pytest.raises(UndefinedRatio):
+        portfolio_solution(np.full((5,2),.01),'risk_parity')
     with pytest.raises(ValueError):sample_distribution('normal',10,locc=1)
     with pytest.raises(ValueError):loss_summary([1,2],threshold=float('nan'))
     r=np.array([[.1,.2],[.1,-.2],[-.1,.2],[-.1,-.2]])

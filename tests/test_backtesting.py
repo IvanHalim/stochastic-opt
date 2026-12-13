@@ -114,3 +114,36 @@ def test_end_to_end_finance_all_methods():
 
 def test_backtest_rejects_nonchronological_date_labels():
     with pytest.raises(ValueError):walk_forward(np.zeros((4,2)),lookback=2,dates=['2020-01-01','2020-01-03','2020-01-02','2020-01-04'])
+
+
+def test_short_bootstrap_samples_the_entire_window():
+    from stochastic_opt.simulation import block_bootstrap
+    history=np.array([[.01],[.02],[.09]])
+    sample=block_bootstrap(history,scenarios=200,horizon=1,block_size=3,seed=2)
+    assert set(np.round(sample[:,0],2))=={.01,.02,.09}
+    mixed=block_bootstrap(history,scenarios=200,horizon=4,block_size=3,seed=2)
+    terminal=(1+mixed[:,0])/np.prod(1+history)-1
+    assert set(np.round(terminal,2))=={.01,.02,.09}
+
+
+def test_benchmark_independent_dollar_ledger_and_forecast_horizon():
+    r=np.array([[0.,0.],[0.,0.],[.2,-.1],[0.,0.],[0.,.3]])
+    fee=.01
+    initial_purchase=1/(1+fee)
+    before_second=1.05*initial_purchase
+    # At equal target weights, selling A and buying B trades a total of .15*v0.
+    second_notional=.15*initial_purchase
+    after_second=before_second-fee*second_notional
+    result=walk_forward(r,'equal_weight',lookback=2,rebalance_every=2,scenarios=20,cost_rate=fee)
+    assert result['performance']['equity']==pytest.approx([1,before_second,before_second,1.15*after_second])
+    assert result['total_fees']==pytest.approx(fee*(initial_purchase+second_notional))
+    assert result['total_traded_fraction']==pytest.approx(initial_purchase+second_notional/before_second)
+    forecasts=result['horizon_forecasts']
+    assert len(forecasts)==1 and forecasts[0]['test_index']==2
+    assert forecasts[0]['realized_gross_loss']==pytest.approx(-.05)
+    assert forecasts[0]['expected_loss']==pytest.approx(0)
+
+
+def test_reported_ratio_distinguishes_constant_from_small_returns():
+    assert performance([.01]*10)['sharpe'] is None
+    assert performance([1e-16,3e-16])['sharpe']==pytest.approx(np.sqrt(252)*np.sqrt(2))

@@ -36,9 +36,13 @@ def block_bootstrap(returns, scenarios=500, horizon=21, block_size=5, seed=0):
     if scenarios*horizon*returns.shape[1] > 10_000_000:
         raise ValueError('bootstrap capped at ten million values')
     rng = np.random.default_rng(seed)
-    blocks = (horizon+block_size-1)//block_size
-    starts = rng.integers(0,len(returns)-block_size+1,size=(scenarios,blocks))
-    indices = (starts[:,:,None]+np.arange(block_size)).reshape(scenarios,-1)[:,:horizon]
+    full, remainder = divmod(horizon, block_size)
+    starts = rng.integers(0,len(returns)-block_size+1,size=(scenarios,full))
+    indices = (starts[:,:,None]+np.arange(block_size)).reshape(scenarios,full*block_size)
+    if remainder:
+        # A shorter final block can start later in history than a full block.
+        last = rng.integers(0,len(returns)-remainder+1,size=(scenarios,1))
+        indices = np.hstack((indices,last+np.arange(remainder)))
     # Resample whole rows together to retain cross-asset co-movement.
     selected = returns[indices]
     terminal = np.expm1(np.log1p(selected).sum(axis=1))

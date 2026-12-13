@@ -1,7 +1,7 @@
 """Inventory, uncertain project duration, and server-capacity planning."""
 import numpy as np
 from ..validation import array
-from ..optimization import select_decision
+from ..optimization import InfeasibleDecision, select_decision
 from ..evaluation import evaluate_decision
 
 
@@ -98,12 +98,11 @@ def operations_experiment(kind='inventory',seed=7,train_size=300,test_size=2000,
     rows=[]
     for criterion in ['mean','cvar','worst','minimax_regret','utility','chance']:
         if criterion=='chance':
-            # Constrain event probability while minimizing financial/operational cost.
-            feasible=(violations_train>0).mean(axis=1)<=.1+1e-12
-            if not feasible.any():
+            try:
+                decision=select_decision(training,'chance',alpha=alpha,epsilon=.1,event_matrix=violations_train)
+            except InfeasibleDecision:
                 rows.append(dict(criterion=criterion,status='infeasible',reason='no action meets the training event limit'));continue
-            index=int(np.argmin(np.where(feasible,training.mean(axis=1),np.inf)))
-            decision=dict(index=index,criterion=criterion,scope='best finite action with training event probability <= 10%')
+            decision['scope']='best finite action with training event probability <= 10%'
         else:decision=select_decision(training,criterion,alpha=alpha,risk_aversion=.01)
         index=decision['index']
         risk=evaluate_decision(held_out[index],alpha)

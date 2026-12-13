@@ -5,6 +5,8 @@ from threading import Thread
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from stochastic_opt.__main__ import demo_bundle
+from stochastic_opt.applications.finance import synthetic_history, finance_experiment
+from stochastic_opt.report import make_bundle
 from stochastic_opt.report import render_dashboard
 from stochastic_opt.server import make_server
 
@@ -64,6 +66,15 @@ def main():
             hostile=directory/'hostile.html';hostile.write_text(render_dashboard(bundle));page.goto(hostile.as_uri())
             assert page.locator('#source').text_content()==bundle['cases'][0]['provenance']
             assert page.evaluate('window.injected===undefined')
+            history=synthetic_history(30)
+            history['returns'][:]=.01
+            degenerate=finance_experiment(history,lookback=10,rebalance_every=3,scenarios=20,methods=['max_sharpe'])
+            page_file=directory/'constant.html'
+            page_file.write_text(render_dashboard(make_bundle([degenerate])))
+            page.goto(page_file.as_uri())
+            assert 'positive excess zero variance' in page.locator('#table-body').inner_text()
+            assert page.locator('#table-body button').is_disabled()
+            checks.append('constant positive payoff shown with its specific termination reason')
             browser.close()
         assert not errors,errors
         assert not external,external

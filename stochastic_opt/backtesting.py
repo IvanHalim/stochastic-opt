@@ -11,7 +11,7 @@ from .evaluation import performance
 def rebalance_fraction(previous, target, cost_rate):
     previous=array(previous,'previous asset weights',1)
     target=portfolio_weights(target,len(previous))
-    if np.any(previous<0) or previous.sum()>1+1e-8 or not np.isfinite(cost_rate) or not 0<=cost_rate<=0.05:
+    if np.any(previous < -1e-8) or previous.sum()>1+1e-7 or not np.isfinite(cost_rate) or not 0<=cost_rate<=0.05:
         raise ValueError('previous assets must total at most one; cost rate in [0,0.05]')
     # The target is applied to wealth AFTER fees, not to fictitious pre-fee wealth.
     def balance(fraction): return fraction+cost_rate*np.abs(fraction*target-previous).sum()-1
@@ -60,9 +60,22 @@ def walk_forward(returns, method='min_cvar', lookback=126, rebalance_every=21, s
         holdings=holdings*(1+returns[t])/gross
         net.append(wealth/before-1)
         end_weights.append(holdings.tolist())
+    # Score the forecast only once a complete, nonoverlapping horizon is observed.
+    # Frozen positions compound asset by asset. The forecast uses gross returns.
+    horizon_losses = []
+    for record in records:
+        t = record['test_index']
+        if t + rebalance_every <= total:
+            asset_returns = np.expm1(np.log1p(returns[t:t+rebalance_every]).sum(axis=0))
+            loss = -float(asset_returns @ record['weights'])
+            risk = record['model']['risk']
+            horizon_losses.append(dict(test_index=t, realized_gross_loss=loss, expected_loss=risk['mean'],
+                                       var=risk['var'], alpha=risk['alpha'], var_exceeded=bool(loss > risk['var'])))
     metrics=performance(net,periods_per_year=periods_per_year)
     return dict(method=method,net_returns=net,end_weights=end_weights,rebalances=records,
-                performance=metrics,total_fees=fee_total,dates=list(dates[lookback:]) if dates is not None else None,
+                performance=metrics,total_fees=fee_total,horizon_forecasts=horizon_losses,
+                total_traded_fraction=float(sum(r['traded_fraction'] for r in records)),
+                dates=list(dates[lookback:]) if dates is not None else None,
                 config=dict(lookback=lookback,rebalance_every=rebalance_every,scenarios=scenarios,seed=seed,
                             scenario_method=scenario_method,cost_rate=cost_rate,periods_per_year=periods_per_year,parameters=parameters),
                 limitations='Long-only, frictionless price availability with proportional trading fees. No tax, slippage, market impact or transaction-cost optimization. Static universe; input provenance determines survivorship bias.')

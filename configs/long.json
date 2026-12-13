@@ -1,0 +1,4 @@
+{
+  "seed": 20261205, "replications": 30, "scenario_counts": [32, 128, 512, 1024],
+  "evaluation_size": 12000, "alpha": 0.95, "risk_aversion": 0.5, "service_epsilon": 0.10
+}

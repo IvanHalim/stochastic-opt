@@ -24,21 +24,21 @@ def save_outputs(bundle,directory):
     directory=Path(directory);directory.mkdir(parents=True,exist_ok=True)
     (directory/'results.json').write_text(json.dumps(bundle,indent=2,allow_nan=False),encoding='utf-8')
     (directory/'dashboard.html').write_text(render_dashboard(bundle),encoding='utf-8')
-    columns=['case','method','status','action','mean_loss','cvar_loss','event_probability','total_return','max_drawdown','sharpe','total_fees']
+    columns=['case','seed','scenario_model','method','status','action','mean_loss','cvar_loss','event_probability','total_return','max_drawdown','sharpe','total_fees','total_traded_fraction']
     with (directory/'summary.csv').open('w',newline='',encoding='utf-8') as f:
         writer=csv.DictWriter(f,fieldnames=columns);writer.writeheader()
         for case in bundle['cases']:
             if case['kind']=='finance':
                 for result in case['backtests']:
-                    row=dict(case='finance',method=result['method'],status=result['status'])
+                    row=dict(case='finance',seed=case['seed'],scenario_model=case['scenario_method'],method=result['method'],status=result['status'])
                     if result['status']=='completed':
                         metrics=result['performance']
                         row.update(total_return=metrics['total_return'],max_drawdown=metrics['max_drawdown'],sharpe=metrics['sharpe'],total_fees=result['total_fees'],
-                                   mean_loss=metrics['daily_loss_risk']['mean'],cvar_loss=metrics['daily_loss_risk']['cvar'])
+                                   total_traded_fraction=result.get('total_traded_fraction'),mean_loss=metrics['daily_loss_risk']['mean'],cvar_loss=metrics['daily_loss_risk']['cvar'])
                     writer.writerow(row)
             else:
                 for result in case['rows']:
-                    row=dict(case=case['kind'],method=result['criterion'],status=result['status'])
+                    row=dict(case=case['kind'],seed=case['seed'],method=result['criterion'],status=result['status'])
                     if result['status']=='selected':row.update(action=result['action'],mean_loss=result['test_risk']['mean'],cvar_loss=result['test_risk']['cvar'],event_probability=result['event_probability'])
                     writer.writerow(row)
     return directory

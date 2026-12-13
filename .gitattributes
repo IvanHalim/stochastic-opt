@@ -1,2 +1,4 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Keep archived text and manifest digests portable across Git checkouts.
+* text=auto eol=lf
+*.csv text eol=crlf
+benchmarks/baseline/original_summary.csv text eol=lf

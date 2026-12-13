@@ -1,0 +1,40 @@
+{
+  "commit": "b123bc77ab0c85af1eb8761f8e69bc901c1c52fd",
+  "tests_passed": 61,
+  "seconds": 6.33,
+  "real_jupyter_runs": 24,
+  "executed_code_cells": 134,
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "static: all four cases, strategy changes, charts, decision logs, download, mobile layout",
+      "live: all four cases, strategy changes, charts, decision logs, download, mobile layout",
+      "live computation and invalid-input recovery",
+      "text-safe source labels"
+    ],
+    "javascript_errors": [],
+    "external_requests": []
+  },
+  "capped_sharpe": "InfeasibleDecision before numerical optimization",
+  "one_period_bootstrap": [
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01,
+    0.01
+  ],
+  "matching_operational_policy_rows": 54,
+  "net_return_pairs": 60,
+  "largest_absolute_net_return_difference": 7.2584660504304566e-09,
+  "installed_wheel_tests": 61,
+  "wheel_failures": 0,
+  "wheel_skips": 0,
+  "original_manifest_entries": 64,
+  "git_blobs_requiring_crlf_for_original_manifest": [
+    "benchmarks/experiments/summary.csv",
+    "examples/synthetic_returns.csv"
+  ]
+}

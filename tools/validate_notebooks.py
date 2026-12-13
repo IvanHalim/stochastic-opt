@@ -15,6 +15,10 @@ MASTER=ROOT/'Build_Stochastic_Opt_Step_by_Step.ipynb'
 
 def run_jupyter(path,cwd,mode,write=False):
     notebook=nbformat.read(path,as_version=4)
+    for cell in notebook.cells:
+        if cell.cell_type=='code':
+            cell.execution_count=None
+            cell.outputs=[]
     expected=sum(c.cell_type=='code' for c in notebook.cells)
     if mode=='standalone':
         notebook.cells.insert(0,nbformat.v4.new_code_cell("import sys\nsys.modules['stochastic_opt']=None"))

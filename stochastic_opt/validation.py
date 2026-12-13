@@ -19,9 +19,13 @@ def probabilities(weights, n):
     if weights is None:
         return np.full(n, 1/n)
     p = array(weights, 'probabilities', 1)
-    if len(p) != n or np.any(p < 0) or not np.isclose(p.sum(), 1, atol=1e-10, rtol=0):
+    import math
+    if len(p) != n or np.any(p < 0) or np.any(p > 1+1e-10):
         raise ValueError('probabilities must be nonnegative, sum to one and match scenarios')
-    return p/p.sum()
+    total = n*p[0] if np.all(p == p[0]) else math.fsum(p)
+    if abs(total-1) > 1e-10:
+        raise ValueError('probabilities must sum to one')
+    return p if total == 1 else p/total
 
 
 def covariance_root(covariance):

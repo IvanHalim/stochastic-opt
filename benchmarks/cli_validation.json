@@ -1,0 +1,81 @@
+[
+  {
+    "command": "python -m stochastic_opt demo --seed 7 --scenarios 300 --out outputs/demo",
+    "status": "passed",
+    "seconds": 1.262,
+    "cases": [
+      "finance",
+      "inventory",
+      "scheduling",
+      "capacity"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt finance --methods all --model bootstrap --seed 7 --out outputs/finance",
+    "status": "passed",
+    "seconds": 1.904,
+    "cases": [
+      "finance"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt finance --methods all --model gbm --cost-bps 10 --out outputs/gbm",
+    "status": "passed",
+    "seconds": 1.985,
+    "cases": [
+      "finance"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt operations inventory --train 300 --test 2000 --out outputs/inventory",
+    "status": "passed",
+    "seconds": 0.856,
+    "cases": [
+      "inventory"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt operations scheduling --out outputs/scheduling",
+    "status": "passed",
+    "seconds": 1.116,
+    "cases": [
+      "scheduling"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt operations capacity --out outputs/capacity",
+    "status": "passed",
+    "seconds": 0.88,
+    "cases": [
+      "capacity"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt finance --csv examples/synthetic_returns.csv --lookback 84 --methods all --out outputs/csv_example",
+    "status": "passed",
+    "seconds": 1.57,
+    "cases": [
+      "finance"
+    ]
+  },
+  {
+    "command": "python -m stochastic_opt report outputs/finance/results.json --out outputs/finance.html",
+    "status": "passed",
+    "seconds": 1.011
+  },
+  {
+    "command": "python -m stochastic_opt procurement --demand 40 80 140 --weights .25 .50 .25 --out outputs/procurement.json",
+    "status": "passed",
+    "seconds": 1.036
+  },
+  {
+    "command": "python -m stochastic_opt serve --port 0",
+    "status": "passed",
+    "observed": "health JSON and HTML"
+  },
+  {
+    "command": "python -m stochastic_opt serve --port 0 --results outputs/finance/results.json",
+    "status": "passed",
+    "observed": "health JSON and HTML"
+  }
+]
